@@ -1,0 +1,11 @@
+BashDafter-v1.0.0-Build2
+
+Changes:
+- Added Arabic voice recognition support.
+- Added Arabic number parsing support.
+- Fixed inventory quantity calculations.
+- Fixed payment amount handling.
+- Fixed purchase amount handling.
+- Improved product management screens.
+- Improved voice purchase workflow.
+- Various bug fixes and UI improvements.

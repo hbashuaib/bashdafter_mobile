@@ -14,7 +14,7 @@ class WhatsAppReceiptBuilder {
 
   static String purchaseReceipt(BuildContext context, PurchaseModel purchase) {
     final buffer = StringBuffer();
-    final totalAmount = double.tryParse(purchase.totalAmount) ?? 0;
+    final totalAmount = AppFormatters.parseDouble(purchase.totalAmount);
     buffer.writeln(
       '🧾 ${purchase.shopName.isEmpty ? 'BashDafter Shop' : purchase.shopName}',
     );
@@ -41,7 +41,7 @@ class WhatsAppReceiptBuilder {
     buffer.writeln('');
 
     for (final item in purchase.items) {
-      final quantity = double.tryParse(item.quantity) ?? 0;
+      final quantity = AppFormatters.parseDouble(item.quantity);
 
       buffer.writeln(
         '- ${item.itemName} '
@@ -76,7 +76,7 @@ class WhatsAppReceiptBuilder {
 
   static String paymentReceipt(BuildContext context, PaymentModel payment) {
     final buffer = StringBuffer();
-    final amount = double.tryParse(payment.amount) ?? 0;
+    final amount = AppFormatters.parseDouble(payment.amount);
     buffer.writeln(
       '💰 ${payment.shopName.isEmpty ? 'BashDafter' : payment.shopName}',
     );
