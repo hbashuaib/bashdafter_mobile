@@ -83,6 +83,10 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
   }
 
   Future<void> startRecording() async {
+    final speechLocale = Localizations.localeOf(context).languageCode == 'ar'
+        ? 'ar'
+        : 'en_GB';
+
     if (selectedCustomer == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.customerRequiredBeforeRecording)),
@@ -135,6 +139,7 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
           },
 
           listenOptions: speech.SpeechListenOptions(
+            localeId: speechLocale,
             listenFor: const Duration(minutes: 2),
             pauseFor: const Duration(seconds: 15),
           ),
@@ -214,7 +219,27 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
         .replaceAll('seven', '7')
         .replaceAll('eight', '8')
         .replaceAll('nine', '9')
-        .replaceAll('ten', '10');
+        .replaceAll('ten', '10')
+        .replaceAll('واحد', '1')
+        .replaceAll('واحدة', '1')
+        .replaceAll('اثنين', '2')
+        .replaceAll('اثنان', '2')
+        .replaceAll('ثلاثة', '3')
+        .replaceAll('ثلاثه', '3')
+        .replaceAll('اربعة', '4')
+        .replaceAll('أربعة', '4')
+        .replaceAll('خمسة', '5')
+        .replaceAll('خمسه', '5')
+        .replaceAll('ستة', '6')
+        .replaceAll('سته', '6')
+        .replaceAll('سبعة', '7')
+        .replaceAll('سبعه', '7')
+        .replaceAll('ثمانية', '8')
+        .replaceAll('ثمانيه', '8')
+        .replaceAll('تسعة', '9')
+        .replaceAll('تسعه', '9')
+        .replaceAll('عشرة', '10')
+        .replaceAll('عشره', '10');
   }
 
   String normalizeProductName(String value) {
@@ -500,6 +525,10 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
   }
 
   Future<void> startListening() async {
+    final speechLocale = Localizations.localeOf(context).languageCode == 'ar'
+        ? 'ar'
+        : 'en_GB';
+
     if (!speechEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.speechRecognitionUnavailable)),
@@ -527,6 +556,7 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
           }
         });
       },
+      listenOptions: speech.SpeechListenOptions(localeId: speechLocale),
     );
   }
 

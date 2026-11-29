@@ -12,6 +12,7 @@ import '../../../core/localization/localization_extension.dart';
 import '../../../core/localization/app_formatters.dart';
 import '../../../core/providers/shop_provider.dart';
 import '../../../core/widgets/app_search_field.dart';
+import '../../../core/theme/theme_provider.dart';
 
 import 'customer_detail_screen.dart';
 import 'add_customer_screen.dart';
@@ -105,6 +106,8 @@ class _CustomersScreenState extends State<CustomersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<ThemeProvider>();   
+
     if (isLoading) {
       return AppLoadingScaffold(message: context.l10n.loadingCustomers);
     }
@@ -263,19 +266,31 @@ class _CustomersScreenState extends State<CustomersScreen> {
                             title: Text(customer.name),
                             subtitle: Text(customer.phone),
 
-                            trailing: Chip(
-                              backgroundColor: AppColors.cardTint(
-                                context,
-                                customer.balance > 0
-                                    ? Colors.orange.shade100
-                                    : Colors.green.shade100,
+                            trailing: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
                               ),
-
-                              label: Text(
+                              decoration: BoxDecoration(
+                                color: AppColors.cardTint(
+                                  context,
+                                  customer.balance > 0
+                                      ? Colors.orange.shade100
+                                      : Colors.green.shade100,
+                                ),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
                                 AppFormatters.currency(
                                   context,
                                   customer.balance.toDouble(),
                                   context.read<ShopProvider>().currency,
+                                ),
+                                style: TextStyle(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),

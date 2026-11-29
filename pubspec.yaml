@@ -54,6 +54,7 @@ dependencies:
   speech_to_text: ^7.5.0
   bidi: ^2.0.13
   arabic_reshaper: ^0.0.1
+  package_info_plus: ^10.2.2
   
 
 dev_dependencies:

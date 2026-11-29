@@ -7,6 +7,7 @@ import '../../auth/models/user_profile.dart';
 import '../services/profile_image_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/localization/localization_extension.dart';
+import '../../../core/utils/app_version.dart';
 
 import 'change_password_screen.dart';
 
@@ -19,7 +20,7 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   UserProfile? profile;
-
+  String appVersion = '';
   bool isLoading = true;
   bool isUploadingImage = false;
 
@@ -27,6 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     loadProfile();
+    loadVersion();
   }
 
   Future<void> loadProfile() async {
@@ -92,6 +94,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  Future<void> loadVersion() async {
+    final version = await AppVersion.getVersionWithBuild();
+
+    if (!mounted) return;
+
+    setState(() {
+      appVersion = version;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
@@ -124,7 +136,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Text(
                     context.l10n.profileInformation,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
 
                   const SizedBox(height: 6),
@@ -290,7 +305,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: ListTile(
               leading: const Icon(Icons.info, color: Colors.teal),
               title: Text(context.l10n.version),
-              subtitle: const Text('1.0.0'),
+              subtitle: Text(appVersion),
             ),
           ),
 

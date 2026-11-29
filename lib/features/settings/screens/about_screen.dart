@@ -2,9 +2,33 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/localization/localization_extension.dart';
+import '../../../core/utils/app_version.dart';
 
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
+
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  String appVersion = '';
+
+  @override
+  void initState() {
+    super.initState();
+    loadVersion();
+  }
+
+  Future<void> loadVersion() async {
+    final version = await AppVersion.getVersionWithBuild();
+
+    if (!mounted) return;
+
+    setState(() {
+      appVersion = version;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +60,7 @@ class AboutScreen extends StatelessWidget {
                   const SizedBox(height: 10),
 
                   Text(
-                    '${context.l10n.version} 1.0.0',
+                    '${context.l10n.version} $appVersion',
 
                     style: TextStyle(
                       color: Theme.of(context).textTheme.bodyMedium?.color,
