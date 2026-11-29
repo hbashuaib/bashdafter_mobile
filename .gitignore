@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Release APK files
+Release/*.apk
+Release/*.aab
+Release/*.sha1
+
+# Generated APK/AAB artifacts
+build/app/outputs/flutter-apk/
+build/app/outputs/bundle/
