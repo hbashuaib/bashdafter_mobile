@@ -201,9 +201,9 @@ class _LowStockProductsScreenState extends State<LowStockProductsScreen> {
 
                             subtitle: Text(
                               '${context.l10n.current}: '
-                              '${AppFormatters.number(context, double.tryParse(product.currentStock) ?? 0)}'
+                              '${AppFormatters.number(context, AppFormatters.parseDouble(product.currentStock))}'
                               '\n${context.l10n.minimum}: '
-                              '${AppFormatters.number(context, double.tryParse(product.minimumStock) ?? 0)}',
+                              '${AppFormatters.number(context, AppFormatters.parseDouble(product.minimumStock))}',
                             ),
 
                             trailing: const Icon(Icons.arrow_forward_ios),

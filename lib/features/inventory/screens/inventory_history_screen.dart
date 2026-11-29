@@ -184,8 +184,9 @@ class _InventoryHistoryScreenState extends State<InventoryHistoryScreen> {
                       itemBuilder: (context, index) {
                         final transaction = filteredTransactions[index];
 
-                        final quantity =
-                            double.tryParse(transaction.quantity) ?? 0;
+                        final quantity = AppFormatters.parseDouble(
+                          transaction.quantity,
+                        );
 
                         final transactionType = transaction.transactionType;
                         final color = getTransactionColor(transactionType);

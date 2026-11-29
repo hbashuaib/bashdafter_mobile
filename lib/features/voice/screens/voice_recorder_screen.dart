@@ -277,9 +277,9 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
     final words = normalized.split(' ');
 
     for (int i = 0; i < words.length - 1; i++) {
-      final quantity = int.tryParse(words[i]);
+      final quantity = AppFormatters.parseInt(words[i]);
 
-      if (quantity != null) {
+      if (quantity > 0) {
         final productName = words[i + 1];
 
         parsedItems.add(
@@ -468,7 +468,9 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
 
     for (final item in parsedItems) {
       if (item.matchedProduct != null) {
-        final price = double.tryParse(item.matchedProduct!.sellingPrice) ?? 0;
+        final price = AppFormatters.parseDouble(
+          item.matchedProduct!.sellingPrice,
+        );
 
         total += price * item.quantity;
       }
@@ -482,7 +484,7 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
       return 0;
     }
 
-    final price = double.tryParse(item.matchedProduct!.sellingPrice) ?? 0;
+    final price = AppFormatters.parseDouble(item.matchedProduct!.sellingPrice);
 
     return price * item.quantity;
   }
@@ -492,7 +494,7 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
       return false;
     }
 
-    final stock = double.tryParse(item.matchedProduct!.currentStock) ?? 0;
+    final stock = AppFormatters.parseDouble(item.matchedProduct!.currentStock);
 
     return item.quantity > stock;
   }
@@ -847,9 +849,9 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
                           subtitle: item.matchedProduct != null
                               ? Text(
                                   '${context.l10n.priceLabel}: '
-                                  '${AppFormatters.currency(context, double.tryParse(item.matchedProduct!.sellingPrice) ?? 0, context.read<ShopProvider>().currency)}'
+                                  '${AppFormatters.currency(context, AppFormatters.parseDouble(item.matchedProduct!.sellingPrice), context.read<ShopProvider>().currency)}'
                                   '\n${context.l10n.stockLabel}: '
-                                  '${AppFormatters.number(context, double.tryParse(item.matchedProduct!.currentStock) ?? 0)}'
+                                  '${AppFormatters.number(context, AppFormatters.parseDouble(item.matchedProduct!.currentStock))}'
                                   '${hasInsufficientStock(item) ? '\n⚠ ${context.l10n.insufficientStock}' : ''}',
                                   style: TextStyle(
                                     color: hasInsufficientStock(item)
@@ -917,10 +919,10 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
 
                                                   subtitle: Text(
                                                     '${context.l10n.stockLabel}: '
-                                                    '${AppFormatters.number(context, double.tryParse(product.currentStock) ?? 0)}'
+                                                    '${AppFormatters.number(context, AppFormatters.parseDouble(product.currentStock))}'
                                                     ' | '
                                                     '${context.l10n.priceLabel}: '
-                                                    '${AppFormatters.currency(context, double.tryParse(product.sellingPrice) ?? 0, context.read<ShopProvider>().currency)}',
+                                                    '${AppFormatters.currency(context, AppFormatters.parseDouble(product.sellingPrice), context.read<ShopProvider>().currency)}',
                                                   ),
 
                                                   onTap: () {

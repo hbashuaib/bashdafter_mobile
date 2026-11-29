@@ -15,7 +15,7 @@ class PaymentDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final amount = double.tryParse(payment.amount) ?? 0;
+    final amount = AppFormatters.parseDouble(payment.amount);
 
     return Scaffold(
       appBar: AppBar(

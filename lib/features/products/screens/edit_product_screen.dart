@@ -113,9 +113,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
       return;
     }
 
-    final costPrice = double.tryParse(costPriceController.text.trim());
+    final costPrice = AppFormatters.parseDouble(costPriceController.text);
 
-    if (costPrice == null || costPrice < 0) {
+    if (costPrice < 0) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.enterValidCostPrice)));
@@ -123,9 +123,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
       return;
     }
 
-    final sellingPrice = double.tryParse(sellingPriceController.text.trim());
+    final sellingPrice = AppFormatters.parseDouble(sellingPriceController.text);
 
-    if (sellingPrice == null || sellingPrice <= 0) {
+    if (sellingPrice <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.enterValidSellingPrice)),
       );
@@ -133,9 +133,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
       return;
     }
 
-    final minimumStock = double.tryParse(minimumStockController.text.trim());
+    final minimumStock = AppFormatters.parseDouble(minimumStockController.text);
 
-    if (minimumStock == null || minimumStock < 0) {
+    if (minimumStock < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.enterValidMinimumStock)),
       );
@@ -178,9 +178,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
             : barcodeController.text.trim(),
 
         description: descriptionController.text.trim(),
-        costPrice: costPriceController.text.trim(),
-        sellingPrice: sellingPriceController.text.trim(),
-        minimumStock: minimumStockController.text.trim(),
+        costPrice: costPrice.toString(),
+        sellingPrice: sellingPrice.toString(),
+        minimumStock: minimumStock.toString(),
         isActive: isActive,
         hasExpiry: hasExpiry,
         expiryDate: expiryDate?.toIso8601String().split('T').first,

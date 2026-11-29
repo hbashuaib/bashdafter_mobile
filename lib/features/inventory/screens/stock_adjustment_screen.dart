@@ -76,9 +76,9 @@ class _StockAdjustmentScreenState extends State<StockAdjustmentScreen> {
       return;
     }
 
-    final quantity = double.tryParse(quantityController.text.trim());
+    final quantity = AppFormatters.parseDouble(quantityController.text);
 
-    if (quantity == null || quantity <= 0) {
+    if (quantity <= 0) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.enterValidQuantity)));
@@ -94,7 +94,9 @@ class _StockAdjustmentScreenState extends State<StockAdjustmentScreen> {
     }
 
     if (adjustmentType == 'OUT' || adjustmentType == 'DAMAGE') {
-      final currentStock = double.tryParse(selectedProduct!.currentStock) ?? 0;
+      final currentStock = AppFormatters.parseDouble(
+        selectedProduct!.currentStock,
+      );
 
       if (quantity > currentStock) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -119,7 +121,7 @@ class _StockAdjustmentScreenState extends State<StockAdjustmentScreen> {
       await StockAdjustmentService().createAdjustment(
         productId: selectedProduct!.id,
         adjustmentType: adjustmentType,
-        quantity: quantityController.text,
+        quantity: quantity.toString(),
         reason: reasonController.text,
       );
 
@@ -159,7 +161,7 @@ class _StockAdjustmentScreenState extends State<StockAdjustmentScreen> {
   Widget build(BuildContext context) {
     final currentStock = selectedProduct == null
         ? 0.0
-        : double.tryParse(selectedProduct!.currentStock) ?? 0;
+        : AppFormatters.parseDouble(selectedProduct!.currentStock);
 
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.stockAdjustment)),

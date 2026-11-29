@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../services/purchase_service.dart';
@@ -22,8 +21,7 @@ class PurchasesScreen extends StatefulWidget {
   State<PurchasesScreen> createState() => _PurchasesScreenState();
 }
 
-class _PurchasesScreenState extends State<PurchasesScreen> {
-  final currencyFormatter = NumberFormat('#,##0.00');
+class _PurchasesScreenState extends State<PurchasesScreen> {  
   final searchController = TextEditingController();
   List<PurchaseModel> purchases = [];
   List<PurchaseModel> filteredPurchases = [];
@@ -87,7 +85,7 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
 
     final total = purchases.fold(
       0.0,
-      (sum, purchase) => sum + (double.tryParse(purchase.totalAmount) ?? 0),
+      (sum, purchase) => sum + AppFormatters.parseDouble(purchase.totalAmount),
     );
 
     return total / purchases.length;
@@ -96,7 +94,7 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
   double get totalPurchasesAmount {
     return purchases.fold(
       0.0,
-      (sum, purchase) => sum + (double.tryParse(purchase.totalAmount) ?? 0),
+      (sum, purchase) => sum + AppFormatters.parseDouble(purchase.totalAmount),
     );
   }
 
@@ -225,8 +223,9 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
 
                       itemBuilder: (context, index) {
                         final purchase = filteredPurchases[index];
-                        final totalAmount =
-                            double.tryParse(purchase.totalAmount) ?? 0;
+                        final totalAmount = AppFormatters.parseDouble(
+                          purchase.totalAmount,
+                        );
 
                         return Card(
                           child: ListTile(

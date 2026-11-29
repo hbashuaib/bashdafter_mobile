@@ -85,7 +85,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
 
     final total = payments.fold(
       0.0,
-      (sum, payment) => sum + (double.tryParse(payment.amount) ?? 0),
+      (sum, payment) => sum + AppFormatters.parseDouble(payment.amount),
     );
 
     return total / payments.length;
@@ -94,7 +94,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
   double get totalPaymentsAmount {
     return payments.fold(
       0.0,
-      (sum, payment) => sum + (double.tryParse(payment.amount) ?? 0),
+      (sum, payment) => sum + AppFormatters.parseDouble(payment.amount),
     );
   }
 
@@ -211,7 +211,9 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
 
                       itemBuilder: (context, index) {
                         final payment = filteredPayments[index];
-                        final amount = double.tryParse(payment.amount) ?? 0;
+                        final amount = AppFormatters.parseDouble(
+                          payment.amount,
+                        );
 
                         return Card(
                           child: ListTile(

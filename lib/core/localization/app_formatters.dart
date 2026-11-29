@@ -44,6 +44,43 @@ class AppFormatters {
     );
   }
 
+  static String normalizeDigits(String value) {
+    return value
+        .replaceAll('٠', '0')
+        .replaceAll('١', '1')
+        .replaceAll('٢', '2')
+        .replaceAll('٣', '3')
+        .replaceAll('٤', '4')
+        .replaceAll('٥', '5')
+        .replaceAll('٦', '6')
+        .replaceAll('٧', '7')
+        .replaceAll('٨', '8')
+        .replaceAll('٩', '9')
+        .replaceAll('٫', '.')
+        .replaceAll('٬', '')
+        .replaceAll(',', '');
+  }
+
+  static double parseDouble(String value) {
+    final normalized = normalizeDigits(value.trim());
+
+    if (normalized.isEmpty) {
+      return 0;
+    }
+
+    return double.tryParse(normalized) ?? 0;
+  }
+
+  static int parseInt(String value) {
+    final normalized = normalizeDigits(value.trim());
+
+    if (normalized.isEmpty) {
+      return 0;
+    }
+
+    return int.tryParse(normalized) ?? 0;
+  }
+
   static String number(BuildContext context, num value) {
     final locale = Localizations.localeOf(context).languageCode;
     final formatted = NumberFormat.decimalPattern(locale).format(value);

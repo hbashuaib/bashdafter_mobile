@@ -101,20 +101,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final currentStock = double.tryParse(widget.product.currentStock) ?? 0;
-
-    final minimumStock = double.tryParse(widget.product.minimumStock) ?? 0;
-
+    final currentStock = AppFormatters.parseDouble(widget.product.currentStock);
+    final minimumStock = AppFormatters.parseDouble(widget.product.minimumStock);
     final isLowStock = currentStock <= minimumStock;
-
-    final costPrice = double.tryParse(widget.product.costPrice) ?? 0;
-
-    final sellingPrice = double.tryParse(widget.product.sellingPrice) ?? 0;
-
-    final totalSold = double.tryParse(widget.product.totalSold.toString()) ?? 0;
-
-    final totalAdjustments =
-        double.tryParse(widget.product.totalAdjustments.toString()) ?? 0;
+    final costPrice = AppFormatters.parseDouble(widget.product.costPrice);
+    final sellingPrice = AppFormatters.parseDouble(widget.product.sellingPrice);
+    final totalSold = widget.product.totalSold.toDouble();
+    final totalAdjustments = widget.product.totalAdjustments.toDouble();
 
     return Scaffold(
       appBar: AppBar(

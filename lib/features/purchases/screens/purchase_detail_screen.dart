@@ -14,7 +14,7 @@ class PurchaseDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final totalAmount = double.tryParse(purchase.totalAmount) ?? 0;
+    final totalAmount = AppFormatters.parseDouble(purchase.totalAmount);
 
     return Scaffold(
       appBar: AppBar(
@@ -88,8 +88,8 @@ class PurchaseDetailScreen extends StatelessWidget {
           const SizedBox(height: 10),
 
           ...purchase.items.map((item) {
-            final unitPrice = double.tryParse(item.unitPrice) ?? 0;
-            final totalPrice = double.tryParse(item.totalPrice) ?? 0;
+            final unitPrice = AppFormatters.parseDouble(item.unitPrice);
+            final totalPrice = AppFormatters.parseDouble(item.totalPrice);
 
             return Card(
               child: ListTile(

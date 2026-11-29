@@ -33,15 +33,26 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
   List<ProductModel> products = [];
   ProductModel? selectedProduct;
 
+  void _updateTotals() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
   @override
   void initState() {
     super.initState();
     loadProducts();
     quantityController.text = '1';
+    quantityController.addListener(_updateTotals);
+    unitPriceController.addListener(_updateTotals);
   }
 
   @override
   void dispose() {
+    quantityController.removeListener(_updateTotals);
+    unitPriceController.removeListener(_updateTotals);
+
     quantityFocusNode.dispose();
 
     quantityController.dispose();
@@ -80,9 +91,9 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
       return;
     }
 
-    final quantity = double.tryParse(quantityController.text.trim());
+    final quantity = AppFormatters.parseDouble(quantityController.text);
 
-    if (quantity == null || quantity <= 0) {
+    if (quantity <= 0) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.enterValidQuantity)));
@@ -90,9 +101,9 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
       return;
     }
 
-    final unitPrice = double.tryParse(unitPriceController.text.trim());
+    final unitPrice = AppFormatters.parseDouble(unitPriceController.text);
 
-    if (unitPrice == null || unitPrice <= 0) {
+    if (unitPrice <= 0) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.enterValidUnitPrice)));
@@ -140,11 +151,11 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
       'unit_price': unitPriceController.text.trim(),
     });
 
-    setState(() {
-      quantityController.text = '1';
-      unitPriceController.text = '';
-      selectedProduct = null;
-    });
+    selectedProduct = null;
+    quantityController.text = '1';
+    unitPriceController.clear();
+
+    setState(() {});
 
     FocusScope.of(context).unfocus();
   }
@@ -213,8 +224,9 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
   }
 
   double get lineTotal {
-    final quantity = double.tryParse(quantityController.text) ?? 0;
-    final price = double.tryParse(unitPriceController.text) ?? 0;
+    final quantity = AppFormatters.parseDouble(quantityController.text);
+    final price = AppFormatters.parseDouble(unitPriceController.text);
+
     return quantity * price;
   }
 
@@ -334,6 +346,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                 setState(() {
                   selectedProduct = value;
                   unitPriceController.text = value?.sellingPrice ?? '';
+                  quantityController.text = '1';
                 });
               },
             ),
@@ -350,9 +363,11 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
               autocorrect: false,
               enableSuggestions: false,
               textInputAction: TextInputAction.next,
+
               onSubmitted: (_) {
                 addItem();
               },
+
               decoration: AppFormFieldHelper.decoration(
                 context: context,
                 label: context.l10n.quantity,
@@ -371,10 +386,6 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
               autocorrect: false,
               enableSuggestions: false,
               textInputAction: TextInputAction.done,
-
-              onChanged: (_) {
-                setState(() {});
-              },
 
               onSubmitted: (_) {
                 addItem();

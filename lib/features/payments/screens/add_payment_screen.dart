@@ -30,14 +30,7 @@ class _AddPaymentScreenState extends State<AddPaymentScreen> {
       return;
     }
 
-    final amount = double.tryParse(amountController.text.trim());
-
-    if (amount == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.enterValidAmount)));
-
-      return;
-    }
+    final amount = AppFormatters.parseDouble(amountController.text);
 
     if (amount <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -54,7 +47,7 @@ class _AddPaymentScreenState extends State<AddPaymentScreen> {
     try {
       await CreatePaymentService().createPayment(
         customerId: widget.customerId,
-        amount: amountController.text.trim(),
+        amount: AppFormatters.parseDouble(amountController.text).toString(),
         paymentDate: DateTime.now().toIso8601String().split('T').first,
         notes: notesController.text.trim(),
       );
@@ -136,7 +129,7 @@ class _AddPaymentScreenState extends State<AddPaymentScreen> {
                     Text(
                       AppFormatters.currency(
                         context,
-                        double.tryParse(amountController.text) ?? 0,
+                        AppFormatters.parseDouble(amountController.text),
                         context.read<ShopProvider>().currency,
                       ),
 

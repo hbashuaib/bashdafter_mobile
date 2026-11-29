@@ -395,7 +395,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                             trailing: Text(
                               AppFormatters.currency(
                                 context,
-                                double.tryParse(product.sellingPrice) ?? 0,
+                                AppFormatters.parseDouble(product.sellingPrice),
                                 context.read<ShopProvider>().currency,
                               ),
 

@@ -71,15 +71,15 @@ class _InventoryLookupScreenState extends State<InventoryLookupScreen> {
   Widget build(BuildContext context) {
     final currentStock = product == null
         ? 0.0
-        : double.tryParse(product!.currentStock) ?? 0;
+        : AppFormatters.parseDouble(product!.currentStock);
 
     final minimumStock = product == null
         ? 0.0
-        : double.tryParse(product!.minimumStock) ?? 0;
+        : AppFormatters.parseDouble(product!.minimumStock);
 
     final sellingPrice = product == null
         ? 0.0
-        : double.tryParse(product!.sellingPrice) ?? 0;
+        : AppFormatters.parseDouble(product!.sellingPrice);
 
     final isLowStock = currentStock <= minimumStock;
 
@@ -233,11 +233,9 @@ class _InventoryLookupScreenState extends State<InventoryLookupScreen> {
                                           product!.barcode!,
                                         );
 
-                                final updatedStock =
-                                    double.tryParse(
-                                      updatedProduct.currentStock,
-                                    ) ??
-                                    0;
+                                final updatedStock = AppFormatters.parseDouble(
+                                  updatedProduct.currentStock,
+                                );
 
                                 if (!mounted) {
                                   return;
