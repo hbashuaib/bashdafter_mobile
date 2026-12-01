@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'core/localization/locale_provider.dart';
 import 'l10n/app_localizations.dart';
 
-import 'features/auth/screens/splash_screen.dart';
+import 'features/auth/screens/startup_screen.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
@@ -50,7 +50,7 @@ class BashDafterApp extends StatelessWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
 
-      home: const SplashScreen(),
+      home: const StartupScreen(),
     );
   }
 }
