@@ -1176,7 +1176,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get outstanding => 'Outstanding';
 
   @override
-  String get searchCustomer => 'Search customer';
+  String get searchCustomer => 'Search Customer';
 
   @override
   String get unknownCustomer => 'Unknown Customer';
@@ -1575,4 +1575,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockLabel => 'Stock';
+
+  @override
+  String get barcodeNotFound => 'Barcode not found';
+
+  @override
+  String get wouldYouLikeToAddProduct => 'Would you like to add this product?';
+
+  @override
+  String get selectCustomer => 'Select Customer';
+
+  @override
+  String get selectPurchaseType => 'Select Purchase Type';
+
+  @override
+  String get quickPurchase => 'Quick Purchase';
+
+  @override
+  String get detailedPurchase => 'Detailed Purchase';
+
+  @override
+  String get purchaseAmount => 'Purchase Amount';
+
+  @override
+  String get purchaseTypeLabel => 'Purchase Type';
 }

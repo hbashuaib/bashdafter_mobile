@@ -231,9 +231,63 @@ class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
                                   : item.customer,
                             ),
 
-                            subtitle: Text(
-                              '${getTransactionTypeLabel(item.type)} • '
-                              '${AppFormatters.date(context, DateTime.parse(item.date))}',
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppFormatters.date(
+                                    context,
+                                    DateTime.parse(item.date),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 4),
+
+                                if (purchase)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: item.purchaseType == 'QUICK'
+                                          ? Colors.orange.shade100
+                                          : Colors.blue.shade100,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Text(
+                                      item.purchaseType == 'QUICK'
+                                          ? context.l10n.quickPurchase
+                                          : context.l10n.detailedPurchase,
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                        color: item.purchaseType == 'QUICK'
+                                            ? Colors.orange.shade800
+                                            : Colors.blue.shade800,
+                                      ),
+                                    ),
+                                  )
+                                else
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.green.shade100,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: Text(
+                                      context.l10n.payment,
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.green.shade800,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
 
                             trailing: Text(

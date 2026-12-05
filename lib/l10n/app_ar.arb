@@ -1177,5 +1177,17 @@
 
 "priceLabel": "السعر",
 
-"stockLabel": "المخزون"
+"stockLabel": "المخزون",
+
+"barcodeNotFound": "الباركود غير موجود",
+"wouldYouLikeToAddProduct": "هل ترغب بإضافة هذا المنتج؟",
+
+"selectCustomer": "اختر العميل",
+
+"selectPurchaseType": "اختر نوع الشراء",
+"quickPurchase": "شراء سريع",
+"detailedPurchase": "شراء تفصيلي",
+"purchaseAmount": "مبلغ الشراء",
+"purchaseTypeLabel": "نوع الشراء"
+
 }

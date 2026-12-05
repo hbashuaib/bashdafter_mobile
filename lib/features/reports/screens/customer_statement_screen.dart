@@ -290,10 +290,49 @@ class _CustomerStatementScreenState extends State<CustomerStatementScreen> {
 
                           return Card(
                             child: ListTile(
-                              title: Text(
-                                isPurchase
-                                    ? context.l10n.purchaseType
-                                    : context.l10n.paymentType,
+                              title: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+
+                                children: [
+                                  Text(
+                                    isPurchase
+                                        ? context.l10n.purchaseType
+                                        : context.l10n.paymentType,
+                                  ),
+
+                                  if (isPurchase)
+                                    Container(
+                                      margin: const EdgeInsets.only(top: 4),
+
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 2,
+                                      ),
+
+                                      decoration: BoxDecoration(
+                                        color: item.purchaseType == 'QUICK'
+                                            ? Colors.orange.shade100
+                                            : Colors.blue.shade100,
+
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+
+                                      child: Text(
+                                        item.purchaseType == 'QUICK'
+                                            ? context.l10n.quickPurchase
+                                            : context.l10n.detailedPurchase,
+
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.bold,
+
+                                          color: item.purchaseType == 'QUICK'
+                                              ? Colors.orange.shade800
+                                              : Colors.blue.shade800,
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
                               subtitle: Text(
                                 AppFormatters.date(

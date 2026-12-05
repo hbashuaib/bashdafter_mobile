@@ -6,6 +6,9 @@ class CreatePurchaseService {
   Future<int> createPurchase({
     required int customerId,
     required String notes,
+    String purchaseType = 'DETAILED',
+    String? purchaseDate,
+    String? totalAmount,
   }) async {
     final dio = await ApiClient.instance;
 
@@ -14,10 +17,14 @@ class CreatePurchaseService {
         '/purchases/',
 
         data: {
-          'purchase_date': DateTime.now().toIso8601String().split('T').first,
+          'purchase_date':
+              purchaseDate ?? DateTime.now().toIso8601String().split('T').first,
+
+          'purchase_type': purchaseType,
+          'total_amount': totalAmount,
           'notes': notes.trim(),
           'customer': customerId,
-        },        
+        },
       );
 
       return response.data['id'];

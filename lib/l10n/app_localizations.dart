@@ -2387,7 +2387,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchCustomer.
   ///
   /// In en, this message translates to:
-  /// **'Search customer'**
+  /// **'Search Customer'**
   String get searchCustomer;
 
   /// No description provided for @unknownCustomer.
@@ -3115,6 +3115,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock'**
   String get stockLabel;
+
+  /// No description provided for @barcodeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode not found'**
+  String get barcodeNotFound;
+
+  /// No description provided for @wouldYouLikeToAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to add this product?'**
+  String get wouldYouLikeToAddProduct;
+
+  /// No description provided for @selectCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Customer'**
+  String get selectCustomer;
+
+  /// No description provided for @selectPurchaseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Purchase Type'**
+  String get selectPurchaseType;
+
+  /// No description provided for @quickPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Purchase'**
+  String get quickPurchase;
+
+  /// No description provided for @detailedPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed Purchase'**
+  String get detailedPurchase;
+
+  /// No description provided for @purchaseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Amount'**
+  String get purchaseAmount;
+
+  /// No description provided for @purchaseTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Type'**
+  String get purchaseTypeLabel;
 }
 
 class _AppLocalizationsDelegate

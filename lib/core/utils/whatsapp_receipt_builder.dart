@@ -29,6 +29,11 @@ class WhatsAppReceiptBuilder {
       );
     }
 
+    buffer.writeln(
+      '${context.l10n.purchaseTypeLabel}: '
+      '${purchase.purchaseType.toUpperCase() == 'QUICK' ? context.l10n.quickPurchase : context.l10n.detailedPurchase}',
+    );
+
     if (purchase.purchaseDate.isNotEmpty) {
       buffer.writeln(
         '${context.l10n.dateLabel}: '
@@ -174,6 +179,20 @@ class WhatsAppReceiptBuilder {
 
     for (final item in transactions) {
       final isPurchase = item.type == 'purchase';
+
+      String transactionLabel;
+
+      if (isPurchase) {
+        final purchaseLabel = (item.purchaseType).toUpperCase() == 'QUICK'
+            ? context.l10n.quickPurchase
+            : context.l10n.detailedPurchase;
+
+        transactionLabel =
+            '🛒 ${context.l10n.purchaseReceiptType} ($purchaseLabel)';
+      } else {
+        transactionLabel = '💰 ${context.l10n.paymentReceiptType}';
+      }
+
       final amount = item.amount.toDouble();
       final transactionDate = DateTime.tryParse(item.date);
 
@@ -184,7 +203,7 @@ class WhatsAppReceiptBuilder {
       buffer.writeln(
         '$dateText'
         ' | '
-        '${isPurchase ? '🛒 ${context.l10n.purchaseReceiptType}' : '💰 ${context.l10n.paymentReceiptType}'}'
+        '$transactionLabel'
         ' | '
         '${isPurchase ? '+' : '-'}'
         '${AppFormatters.currency(context, amount, context.read<ShopProvider>().currency)}',

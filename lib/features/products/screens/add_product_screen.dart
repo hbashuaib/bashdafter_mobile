@@ -13,7 +13,9 @@ import '../../../core/widgets/app_form_field_helper.dart';
 import 'barcode_scanner_screen.dart';
 
 class AddProductScreen extends StatefulWidget {
-  const AddProductScreen({super.key});
+  final String? initialBarcode;
+
+  const AddProductScreen({super.key, this.initialBarcode});
 
   @override
   State<AddProductScreen> createState() => _AddProductScreenState();
@@ -40,6 +42,11 @@ class _AddProductScreenState extends State<AddProductScreen> {
   @override
   void initState() {
     super.initState();
+
+    if (widget.initialBarcode != null) {
+      barcodeController.text = widget.initialBarcode!;
+    }
+
     loadDropdowns();
   }
 

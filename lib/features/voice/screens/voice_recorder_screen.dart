@@ -47,6 +47,9 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
   List<VoicePurchaseItem> parsedItems = [];
   CustomerModel? selectedCustomer;
 
+  final TextEditingController customerSearchController =
+      TextEditingController();
+
   Future<void> loadCustomers() async {
     try {
       final result = await CustomerService().getCustomers();
@@ -193,6 +196,83 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
     if (mounted) {
       setState(() {});
     }
+  }
+
+  Future<void> showCustomerPicker() async {
+    customerSearchController.clear();
+
+    final selected = await showDialog<CustomerModel>(
+      context: context,
+      builder: (dialogContext) {
+        List<CustomerModel> filteredCustomers = List.from(customers);
+
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              title: Text(context.l10n.selectCustomer),
+
+              content: SizedBox(
+                width: double.maxFinite,
+                height: 400,
+
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: customerSearchController,
+
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.search),
+                        hintText: context.l10n.searchCustomer,
+                      ),
+
+                      onChanged: (value) {
+                        final query = value.toLowerCase().trim();
+
+                        setDialogState(() {
+                          filteredCustomers = customers.where((customer) {
+                            final name = customer.name.toLowerCase();
+
+                            return name.contains(query);
+                          }).toList();
+                        });
+                      },
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: filteredCustomers.length,
+
+                        itemBuilder: (context, index) {
+                          final customer = filteredCustomers[index];
+
+                          return ListTile(
+                            title: Text(customer.name),
+
+                            onTap: () {
+                              Navigator.pop(dialogContext, customer);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+
+    if (!mounted || selected == null) {
+      return;
+    }
+
+    setState(() {
+      selectedCustomer = selected;
+    });
   }
 
   String formatDuration(Duration duration) {
@@ -521,6 +601,7 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
 
   @override
   void dispose() {
+    customerSearchController.dispose();
     _audioRecorder.dispose();
     _audioPlayer.dispose();
     super.dispose();
@@ -585,29 +666,29 @@ class _VoiceRecorderScreenState extends State<VoiceRecorderScreen> {
               if (isLoadingCustomers)
                 const CircularProgressIndicator()
               else
-                DropdownButtonFormField<CustomerModel>(
-                  initialValue: selectedCustomer,
+                InkWell(
+                  onTap: audioPath != null ? null : showCustomerPicker,
 
-                  decoration: AppFormFieldHelper.decoration(
-                    context: context,
-                    label: context.l10n.customer,
-                    required: true,
+                  child: InputDecorator(
+                    decoration: AppFormFieldHelper.decoration(
+                      context: context,
+                      label: context.l10n.customer,
+                      required: true,
+                    ),
+
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            selectedCustomer?.name ??
+                                context.l10n.selectCustomer,
+                          ),
+                        ),
+
+                        const Icon(Icons.search),
+                      ],
+                    ),
                   ),
-
-                  items: customers.map((customer) {
-                    return DropdownMenuItem(
-                      value: customer,
-                      child: Text(customer.name),
-                    );
-                  }).toList(),
-
-                  onChanged: audioPath != null
-                      ? null
-                      : (value) {
-                          setState(() {
-                            selectedCustomer = value;
-                          });
-                        },
                 ),
 
               const SizedBox(height: 20),

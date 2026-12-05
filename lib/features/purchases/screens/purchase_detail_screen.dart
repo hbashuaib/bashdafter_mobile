@@ -55,6 +55,35 @@ class PurchaseDetailScreen extends StatelessWidget {
 
           Card(
             child: ListTile(
+              title: Text(context.l10n.purchaseTypeLabel),
+
+              subtitle: Container(
+                width: 100,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: purchase.purchaseType == 'QUICK'
+                      ? Colors.orange.shade100
+                      : Colors.blue.shade100,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  purchase.purchaseType == 'QUICK'
+                      ? context.l10n.quickPurchase
+                      : context.l10n.detailedPurchase,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: purchase.purchaseType == 'QUICK'
+                        ? Colors.orange.shade800
+                        : Colors.blue.shade800,
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          Card(
+            child: ListTile(
               title: Text(context.l10n.totalAmount),
               subtitle: Text(
                 // 'YER ${currencyFormatter.format(totalAmount)}',
@@ -80,37 +109,39 @@ class PurchaseDetailScreen extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          Text(
-            context.l10n.items,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
+          if (purchase.items.isNotEmpty) ...[
+            Text(
+              context.l10n.items,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
 
-          const SizedBox(height: 10),
+            const SizedBox(height: 10),
 
-          ...purchase.items.map((item) {
-            final unitPrice = AppFormatters.parseDouble(item.unitPrice);
-            final totalPrice = AppFormatters.parseDouble(item.totalPrice);
+            ...purchase.items.map((item) {
+              final unitPrice = AppFormatters.parseDouble(item.unitPrice);
+              final totalPrice = AppFormatters.parseDouble(item.totalPrice);
 
-            return Card(
-              child: ListTile(
-                title: Text(item.itemName),
-                subtitle: Text(
-                  '${item.quantity} x ${
-                  // currencyFormatter.format(unitPrice)
-                  AppFormatters.currency(context, unitPrice, context.read<ShopProvider>().currency)}',
-                ),
-                trailing: Text(
-                  // currencyFormatter.format(totalPrice),
-                  AppFormatters.currency(
-                    context,
-                    totalPrice,
-                    context.read<ShopProvider>().currency,
+              return Card(
+                child: ListTile(
+                  title: Text(item.itemName),
+                  subtitle: Text(
+                    '${item.quantity} x ${
+                    // currencyFormatter.format(unitPrice)
+                    AppFormatters.currency(context, unitPrice, context.read<ShopProvider>().currency)}',
                   ),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  trailing: Text(
+                    // currencyFormatter.format(totalPrice),
+                    AppFormatters.currency(
+                      context,
+                      totalPrice,
+                      context.read<ShopProvider>().currency,
+                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
-              ),
-            );
-          }),
+              );
+            }),
+          ],
         ],
       ),
     );

@@ -2,6 +2,7 @@ class CustomerStatementTransactionModel {
   final int id;
 
   final String type;
+  final String purchaseType;
   final String date;
 
   final num amount;
@@ -10,6 +11,7 @@ class CustomerStatementTransactionModel {
   CustomerStatementTransactionModel({
     required this.id,
     required this.type,
+    required this.purchaseType,
     required this.date,
     required this.amount,
     required this.runningBalance,
@@ -22,6 +24,7 @@ class CustomerStatementTransactionModel {
       id: json['id'] ?? 0,
 
       type: json['type'] ?? '',
+      purchaseType: json['purchase_type'] ?? 'DETAILED',
       date: json['date'] ?? '',
 
       amount: json['amount'] ?? 0,

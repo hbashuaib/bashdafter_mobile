@@ -21,7 +21,7 @@ class PurchasesScreen extends StatefulWidget {
   State<PurchasesScreen> createState() => _PurchasesScreenState();
 }
 
-class _PurchasesScreenState extends State<PurchasesScreen> {  
+class _PurchasesScreenState extends State<PurchasesScreen> {
   final searchController = TextEditingController();
   List<PurchaseModel> purchases = [];
   List<PurchaseModel> filteredPurchases = [];
@@ -254,7 +254,39 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
                               ),
                             ),
 
-                            subtitle: Text(purchase.purchaseDate),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(purchase.purchaseDate),
+
+                                const SizedBox(height: 4),
+
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: purchase.purchaseType == 'QUICK'
+                                        ? Colors.orange.shade100
+                                        : Colors.blue.shade100,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Text(
+                                    purchase.purchaseType == 'QUICK'
+                                        ? context.l10n.quickPurchase
+                                        : context.l10n.detailedPurchase,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                      color: purchase.purchaseType == 'QUICK'
+                                          ? Colors.orange.shade800
+                                          : Colors.blue.shade800,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                             trailing: const Icon(
                               Icons.arrow_forward_ios,
                               size: 16,

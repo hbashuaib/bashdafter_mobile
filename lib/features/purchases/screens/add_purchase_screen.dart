@@ -6,6 +6,7 @@ import '../services/create_purchase_item_service.dart';
 import '../../products/services/product_service.dart';
 import '../../products/services/barcode_lookup_service.dart';
 import '../../products/screens/barcode_scanner_screen.dart';
+import '../../products/screens/add_product_screen.dart';
 import '../../products/models/product_model.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/localization/localization_extension.dart';
@@ -309,9 +310,69 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                       return;
                     }
 
-                    messenger.showSnackBar(
-                      SnackBar(content: Text(l10n.productNotFound)),
+                    final shouldAdd = await showDialog<bool>(
+                      context: navigator.context,
+                      builder: (_) {
+                        return AlertDialog(
+                          title: Text(l10n.productNotFound),
+                          content: Text(l10n.wouldYouLikeToAddProduct),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context, false);
+                              },
+                              child: Text(l10n.cancel),
+                            ),
+                            ElevatedButton(
+                              onPressed: () {
+                                Navigator.pop(context, true);
+                              },
+                              child: Text(l10n.addProduct),
+                            ),
+                          ],
+                        );
+                      },
                     );
+
+                    if (!mounted) return;
+
+                    if (shouldAdd == true) {
+                      final result = await navigator.push(
+                        MaterialPageRoute(
+                          builder: (_) => AddProductScreen(
+                            initialBarcode: barcode.toString(),
+                          ),
+                        ),
+                      );
+
+                      if (!mounted) return;
+
+                      if (result == true) {
+                        await loadProducts();
+
+                        ProductModel? newlyAddedProduct;
+
+                        for (final product in products) {
+                          if (product.barcode == barcode.toString()) {
+                            newlyAddedProduct = product;
+                            break;
+                          }
+                        }
+
+                        final productToSelect = newlyAddedProduct;
+
+                        if (productToSelect != null) {
+                          setState(() {
+                            selectedProduct = productToSelect;
+                            quantityController.text = '1';
+                            unitPriceController.text =
+                                productToSelect.sellingPrice;
+                          });
+
+                          quantityFocusNode.requestFocus();
+                        }
+                      }
+                    }
                   }
                 },
               ),

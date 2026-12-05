@@ -9,6 +9,7 @@ import '../../payments/screens/payments_screen.dart';
 import '../../reports/screens/customer_statement_screen.dart';
 import '../../payments/screens/add_payment_screen.dart';
 import '../../purchases/screens/add_purchase_screen.dart';
+import '../../purchases/screens/quick_purchase_screen.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../auth/models/user_profile.dart';
 import '../../../core/localization/localization_extension.dart';
@@ -218,9 +219,7 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
           if (currentUser != null &&
               (currentUser!.isOwner || currentUser!.isAdmin))
             IconButton(
-              icon: Icon(
-                customer!.isActive ? Icons.person_off : Icons.person,
-              ),
+              icon: Icon(customer!.isActive ? Icons.person_off : Icons.person),
 
               onPressed: customer!.isActive
                   ? deactivateCustomer
@@ -314,14 +313,65 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
                     label: Text(context.l10n.purchase),
 
                     onPressed: () async {
-                      final result = await Navigator.push(
-                        context,
+                      final purchaseType = await showDialog<String>(
+                        context: context,
 
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              AddPurchaseScreen(customerId: widget.customerId),
-                        ),
+                        builder: (_) {
+                          return AlertDialog(
+                            title: Text(context.l10n.selectPurchaseType),
+
+                            actions: [
+                              ElevatedButton.icon(
+                                icon: const Icon(Icons.receipt_long),
+
+                                label: Text(context.l10n.detailedPurchase),
+
+                                onPressed: () {
+                                  Navigator.pop(context, 'DETAILED');
+                                },
+                              ),
+
+                              ElevatedButton.icon(
+                                icon: const Icon(Icons.flash_on),
+
+                                label: Text(context.l10n.quickPurchase),
+
+                                onPressed: () {
+                                  Navigator.pop(context, 'QUICK');
+                                },
+                              ),
+                            ],
+                          );
+                        },
                       );
+
+                      if (!mounted || purchaseType == null) {
+                        return;
+                      }
+
+                      bool? result;
+
+                      if (purchaseType == 'DETAILED') {
+                        result = await Navigator.push(
+                          context,
+
+                          MaterialPageRoute(
+                            builder: (_) => AddPurchaseScreen(
+                              customerId: widget.customerId,
+                            ),
+                          ),
+                        );
+                      } else {
+                        result = await Navigator.push(
+                          context,
+
+                          MaterialPageRoute(
+                            builder: (_) => QuickPurchaseScreen(
+                              customerId: widget.customerId,
+                            ),
+                          ),
+                        );
+                      }
 
                       if (result == true) {
                         loadCustomer();

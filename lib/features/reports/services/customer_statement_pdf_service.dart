@@ -119,7 +119,7 @@ class CustomerStatementPdfService {
 
       final city = shop.city;
       final currency = shop.currency;
-      
+
       final logoBytes = await rootBundle.load(
         'assets/images/bashsoft_logo.png',
       );
@@ -420,9 +420,18 @@ class CustomerStatementPdfService {
                           ),
 
                           ...transactions.map((item) {
-                            final transactionType = item.type == 'purchase'
-                                ? l10n.purchase
-                                : l10n.payment;
+                            String transactionType;
+
+                            if (item.type == 'purchase') {
+                              final purchaseLabel = (item.purchaseType).toUpperCase() == 'QUICK'
+                                  ? l10n.quickPurchase
+                                  : l10n.detailedPurchase;
+
+                              transactionType =
+                                  '${l10n.purchase} ($purchaseLabel)';
+                            } else {
+                              transactionType = l10n.payment;
+                            }
 
                             return pw.TableRow(
                               children: isArabic

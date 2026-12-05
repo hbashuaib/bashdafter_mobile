@@ -1566,4 +1566,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stockLabel => 'المخزون';
+
+  @override
+  String get barcodeNotFound => 'الباركود غير موجود';
+
+  @override
+  String get wouldYouLikeToAddProduct => 'هل ترغب بإضافة هذا المنتج؟';
+
+  @override
+  String get selectCustomer => 'اختر العميل';
+
+  @override
+  String get selectPurchaseType => 'اختر نوع الشراء';
+
+  @override
+  String get quickPurchase => 'شراء سريع';
+
+  @override
+  String get detailedPurchase => 'شراء تفصيلي';
+
+  @override
+  String get purchaseAmount => 'مبلغ الشراء';
+
+  @override
+  String get purchaseTypeLabel => 'نوع الشراء';
 }

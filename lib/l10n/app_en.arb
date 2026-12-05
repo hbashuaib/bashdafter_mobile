@@ -873,7 +873,7 @@
 
 "outstanding": "Outstanding",
 
-"searchCustomer": "Search customer",
+"searchCustomer": "Search Customer",
 
 "unknownCustomer": "Unknown Customer",
 
@@ -1156,5 +1156,17 @@
 
 "priceLabel": "Price",
 
-"stockLabel": "Stock"
+"stockLabel": "Stock",
+
+"barcodeNotFound": "Barcode not found",
+"wouldYouLikeToAddProduct": "Would you like to add this product?",
+
+"selectCustomer": "Select Customer",
+
+"selectPurchaseType": "Select Purchase Type",
+"quickPurchase": "Quick Purchase",
+"detailedPurchase": "Detailed Purchase",
+"purchaseAmount": "Purchase Amount",
+"purchaseTypeLabel": "Purchase Type"
+
 }
