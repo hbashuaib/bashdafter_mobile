@@ -23,6 +23,7 @@ class PurchasesScreen extends StatefulWidget {
 
 class _PurchasesScreenState extends State<PurchasesScreen> {
   final searchController = TextEditingController();
+  String selectedPurchaseFilter = 'ALL';
   List<PurchaseModel> purchases = [];
   List<PurchaseModel> filteredPurchases = [];
   bool isLoading = true;
@@ -45,6 +46,8 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
       setState(() {
         purchases = customerPurchases;
         filteredPurchases = customerPurchases;
+
+        applyFilters();
         isLoading = false;
       });
     } catch (e) {
@@ -63,19 +66,26 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
   }
 
   void searchPurchases(String value) {
-    final query = value.toLowerCase().trim();
-
     setState(() {
-      filteredPurchases = purchases.where((purchase) {
-        final notes = purchase.notes.toLowerCase();
-        final date = purchase.purchaseDate.toLowerCase();
-        final amount = purchase.totalAmount.toLowerCase();
-
-        return notes.contains(query) ||
-            date.contains(query) ||
-            amount.contains(query);
-      }).toList();
+      applyFilters();
     });
+  }
+
+  void applyFilters() {
+    final query = searchController.text.toLowerCase().trim();
+
+    filteredPurchases = purchases.where((purchase) {
+      final matchesSearch =
+          purchase.notes.toLowerCase().contains(query) ||
+          purchase.purchaseDate.toLowerCase().contains(query) ||
+          purchase.totalAmount.toLowerCase().contains(query);
+
+      final matchesType =
+          selectedPurchaseFilter == 'ALL' ||
+          purchase.purchaseType == selectedPurchaseFilter;
+
+      return matchesSearch && matchesType;
+    }).toList();
   }
 
   double get averagePurchase {
@@ -183,6 +193,53 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
                 searchController.clear();
                 searchPurchases('');
               },
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+
+              children: [
+                FilterChip(
+                  label: Text(context.l10n.all),
+                  selected: selectedPurchaseFilter == 'ALL',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPurchaseFilter = 'ALL';
+                      applyFilters();
+                    });
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.quickPurchaseFilter),
+                  selected: selectedPurchaseFilter == 'QUICK',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPurchaseFilter = 'QUICK';
+                      applyFilters();
+                    });
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.detailedPurchaseFilter),
+                  selected: selectedPurchaseFilter == 'DETAILED',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPurchaseFilter = 'DETAILED';
+                      applyFilters();
+                    });
+                  },
+                ),
+              ],
             ),
           ),
 

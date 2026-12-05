@@ -1188,6 +1188,11 @@
 "quickPurchase": "شراء سريع",
 "detailedPurchase": "شراء تفصيلي",
 "purchaseAmount": "مبلغ الشراء",
-"purchaseTypeLabel": "نوع الشراء"
+"purchaseTypeLabel": "نوع الشراء",
+
+"purchaseFilter": "المشتريات",
+"paymentFilter": "المدفوعات",
+"quickPurchaseFilter": "سريع",
+"detailedPurchaseFilter": "تفصيلي"
 
 }

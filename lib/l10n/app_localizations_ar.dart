@@ -1590,4 +1590,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get purchaseTypeLabel => 'نوع الشراء';
+
+  @override
+  String get purchaseFilter => 'المشتريات';
+
+  @override
+  String get paymentFilter => 'المدفوعات';
+
+  @override
+  String get quickPurchaseFilter => 'سريع';
+
+  @override
+  String get detailedPurchaseFilter => 'تفصيلي';
 }

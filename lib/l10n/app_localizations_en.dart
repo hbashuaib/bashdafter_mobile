@@ -1599,4 +1599,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseTypeLabel => 'Purchase Type';
+
+  @override
+  String get purchaseFilter => 'Purchases';
+
+  @override
+  String get paymentFilter => 'Payments';
+
+  @override
+  String get quickPurchaseFilter => 'Quick';
+
+  @override
+  String get detailedPurchaseFilter => 'Detailed';
 }

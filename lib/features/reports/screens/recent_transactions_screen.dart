@@ -20,6 +20,7 @@ class RecentTransactionsScreen extends StatefulWidget {
 
 class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
   final searchController = TextEditingController();
+  String selectedFilter = 'ALL';
   List<RecentTransactionModel> transactions = [];
   List<RecentTransactionModel> filteredTransactions = [];
   bool isLoading = true;
@@ -42,7 +43,7 @@ class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
 
       setState(() {
         transactions = data;
-        filteredTransactions = data;
+        applyFilters();
         isLoading = false;
       });
     } catch (e) {
@@ -61,21 +62,53 @@ class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
   }
 
   void searchTransactions(String value) {
-    final query = value.toLowerCase().trim();
-
     setState(() {
-      filteredTransactions = transactions.where((item) {
-        final customer = item.customer.toLowerCase();
-        final type = item.type.toLowerCase();
-        final date = item.date.toLowerCase();
-        final amount = item.amount.toString().toLowerCase();
-
-        return customer.contains(query) ||
-            type.contains(query) ||
-            date.contains(query) ||
-            amount.contains(query);
-      }).toList();
+      applyFilters();
     });
+  }
+
+  void applyFilters() {
+    final query = searchController.text.toLowerCase().trim();
+
+    filteredTransactions = transactions.where((item) {
+      final customer = item.customer.toLowerCase();
+
+      final type = item.type.toLowerCase();
+
+      final date = item.date.toLowerCase();
+
+      final amount = item.amount.toString().toLowerCase();
+
+      final matchesSearch =
+          customer.contains(query) ||
+          type.contains(query) ||
+          date.contains(query) ||
+          amount.contains(query);
+
+      bool matchesFilter = true;
+
+      switch (selectedFilter) {
+        case 'PURCHASES':
+          matchesFilter = item.type == 'purchase';
+          break;
+
+        case 'PAYMENTS':
+          matchesFilter = item.type == 'payment';
+          break;
+
+        case 'QUICK':
+          matchesFilter =
+              item.type == 'purchase' && item.purchaseType == 'QUICK';
+          break;
+
+        case 'DETAILED':
+          matchesFilter =
+              item.type == 'purchase' && item.purchaseType == 'DETAILED';
+          break;
+      }
+
+      return matchesSearch && matchesFilter;
+    }).toList();
   }
 
   String getTransactionTypeLabel(String type) {
@@ -185,6 +218,77 @@ class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
                 searchController.clear();
                 searchTransactions('');
               },
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+
+              children: [
+                FilterChip(
+                  label: Text(context.l10n.all),
+                  selected: selectedFilter == 'ALL',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedFilter = 'ALL';
+                      applyFilters();
+                    });
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.purchaseFilter),
+                  selected: selectedFilter == 'PURCHASES',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedFilter = 'PURCHASES';
+                      applyFilters();
+                    });
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.paymentFilter),
+                  selected: selectedFilter == 'PAYMENTS',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedFilter = 'PAYMENTS';
+                      applyFilters();
+                    });
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.quickPurchaseFilter),
+                  selected: selectedFilter == 'QUICK',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedFilter = 'QUICK';
+                      applyFilters();
+                    });
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.detailedPurchaseFilter),
+                  selected: selectedFilter == 'DETAILED',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedFilter = 'DETAILED';
+                      applyFilters();
+                    });
+                  },
+                ),
+              ],
             ),
           ),
 

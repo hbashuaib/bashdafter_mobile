@@ -1167,6 +1167,11 @@
 "quickPurchase": "Quick Purchase",
 "detailedPurchase": "Detailed Purchase",
 "purchaseAmount": "Purchase Amount",
-"purchaseTypeLabel": "Purchase Type"
+"purchaseTypeLabel": "Purchase Type",
+
+"purchaseFilter": "Purchases",
+"paymentFilter": "Payments",
+"quickPurchaseFilter": "Quick",
+"detailedPurchaseFilter": "Detailed"
 
 }

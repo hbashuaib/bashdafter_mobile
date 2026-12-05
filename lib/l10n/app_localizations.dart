@@ -3163,6 +3163,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase Type'**
   String get purchaseTypeLabel;
+
+  /// No description provided for @purchaseFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get purchaseFilter;
+
+  /// No description provided for @paymentFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentFilter;
+
+  /// No description provided for @quickPurchaseFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get quickPurchaseFilter;
+
+  /// No description provided for @detailedPurchaseFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed'**
+  String get detailedPurchaseFilter;
 }
 
 class _AppLocalizationsDelegate
