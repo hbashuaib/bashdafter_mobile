@@ -6,11 +6,16 @@ import '../models/recent_transaction_model.dart';
 import '../../../core/api/api_client.dart';
 
 class ReportsService {
-  Future<List<CustomerSummaryModel>> getCustomerSummary() async {
+  Future<List<CustomerSummaryModel>> getCustomerSummary({
+    String period = 'all',
+  }) async {
     final dio = await ApiClient.instance;
 
     try {
-      final response = await dio.get('/reports/customer-summary/');
+      final response = await dio.get(
+        '/reports/customer-summary/',
+        queryParameters: {'period': period},
+      );
 
       return (response.data as List)
           .map((item) => CustomerSummaryModel.fromJson(item))
@@ -22,11 +27,14 @@ class ReportsService {
     }
   }
 
-  Future<List<TopDebtorModel>> getTopDebtors() async {
+  Future<List<TopDebtorModel>> getTopDebtors({String period = 'all'}) async {
     final dio = await ApiClient.instance;
 
     try {
-      final response = await dio.get('/reports/top-debtors/');
+      final response = await dio.get(
+        '/reports/top-debtors/',
+        queryParameters: {'period': period},
+      );
 
       return (response.data as List)
           .map((item) => TopDebtorModel.fromJson(item))
@@ -38,11 +46,16 @@ class ReportsService {
     }
   }
 
-  Future<List<RecentTransactionModel>> getRecentTransactions() async {
+  Future<List<RecentTransactionModel>> getRecentTransactions({
+    String period = 'all',
+  }) async {
     final dio = await ApiClient.instance;
 
     try {
-      final response = await dio.get('/reports/recent-transactions/');
+      final response = await dio.get(
+        '/reports/recent-transactions/',
+        queryParameters: {'period': period},
+      );
 
       return (response.data as List)
           .map((item) => RecentTransactionModel.fromJson(item))

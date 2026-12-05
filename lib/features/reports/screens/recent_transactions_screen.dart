@@ -21,6 +21,7 @@ class RecentTransactionsScreen extends StatefulWidget {
 class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
   final searchController = TextEditingController();
   String selectedFilter = 'ALL';
+  String selectedPeriod = 'all';
   List<RecentTransactionModel> transactions = [];
   List<RecentTransactionModel> filteredTransactions = [];
   bool isLoading = true;
@@ -37,7 +38,9 @@ class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
         isLoading = true;
       });
 
-      final data = await ReportsService().getRecentTransactions();
+      final data = await ReportsService().getRecentTransactions(
+        period: selectedPeriod,
+      );
 
       if (!mounted) return;
 
@@ -218,6 +221,69 @@ class _RecentTransactionsScreenState extends State<RecentTransactionsScreen> {
                 searchController.clear();
                 searchTransactions('');
               },
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+
+              children: [
+                FilterChip(
+                  label: Text(context.l10n.today),
+                  selected: selectedPeriod == 'today',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'today';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.thisWeek),
+                  selected: selectedPeriod == 'week',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'week';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.thisMonth),
+                  selected: selectedPeriod == 'month',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'month';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.allTime),
+                  selected: selectedPeriod == 'all',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'all';
+                    });
+
+                    loadData();
+                  },
+                ),
+              ],
             ),
           ),
 

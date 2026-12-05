@@ -1193,6 +1193,15 @@
 "purchaseFilter": "المشتريات",
 "paymentFilter": "المدفوعات",
 "quickPurchaseFilter": "سريع",
-"detailedPurchaseFilter": "تفصيلي"
+"detailedPurchaseFilter": "تفصيلي",
+
+"quickPurchases": "المشتريات السريعة",
+"detailedPurchases": "المشتريات التفصيلية",
+"ordersCount": "عملية",
+
+"today": "اليوم",
+"thisWeek": "هذا الأسبوع",
+"thisMonth": "هذا الشهر",
+"allTime": "كل الفترات"
 
 }

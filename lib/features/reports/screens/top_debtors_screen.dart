@@ -19,6 +19,7 @@ class TopDebtorsScreen extends StatefulWidget {
 
 class _TopDebtorsScreenState extends State<TopDebtorsScreen> {
   final searchController = TextEditingController();
+  String selectedPeriod = 'all';
   List<TopDebtorModel> debtors = [];
   List<TopDebtorModel> filteredDebtors = [];
   bool isLoading = true;
@@ -35,7 +36,7 @@ class _TopDebtorsScreenState extends State<TopDebtorsScreen> {
         isLoading = true;
       });
 
-      final data = await ReportsService().getTopDebtors();
+      final data = await ReportsService().getTopDebtors(period: selectedPeriod);
 
       if (!mounted) return;
 
@@ -165,6 +166,69 @@ class _TopDebtorsScreenState extends State<TopDebtorsScreen> {
                 searchController.clear();
                 searchDebtors('');
               },
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+
+              children: [
+                FilterChip(
+                  label: Text(context.l10n.today),
+                  selected: selectedPeriod == 'today',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'today';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.thisWeek),
+                  selected: selectedPeriod == 'week',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'week';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.thisMonth),
+                  selected: selectedPeriod == 'month',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'month';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.allTime),
+                  selected: selectedPeriod == 'all',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'all';
+                    });
+
+                    loadData();
+                  },
+                ),
+              ],
             ),
           ),
 

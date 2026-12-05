@@ -1602,4 +1602,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get detailedPurchaseFilter => 'تفصيلي';
+
+  @override
+  String get quickPurchases => 'المشتريات السريعة';
+
+  @override
+  String get detailedPurchases => 'المشتريات التفصيلية';
+
+  @override
+  String get ordersCount => 'عملية';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+
+  @override
+  String get allTime => 'كل الفترات';
 }

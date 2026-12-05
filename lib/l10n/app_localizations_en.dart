@@ -1611,4 +1611,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailedPurchaseFilter => 'Detailed';
+
+  @override
+  String get quickPurchases => 'Quick Purchases';
+
+  @override
+  String get detailedPurchases => 'Detailed Purchases';
+
+  @override
+  String get ordersCount => 'Orders';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get thisWeek => 'This Week';
+
+  @override
+  String get thisMonth => 'This Month';
+
+  @override
+  String get allTime => 'All Time';
 }

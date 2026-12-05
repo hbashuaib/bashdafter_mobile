@@ -19,6 +19,7 @@ class CustomerSummaryScreen extends StatefulWidget {
 
 class _CustomerSummaryScreenState extends State<CustomerSummaryScreen> {
   final searchController = TextEditingController();
+  String selectedPeriod = 'all';
   List<CustomerSummaryModel> customers = [];
   List<CustomerSummaryModel> filteredCustomers = [];
   bool isLoading = true;
@@ -35,7 +36,9 @@ class _CustomerSummaryScreenState extends State<CustomerSummaryScreen> {
         isLoading = true;
       });
 
-      final data = await ReportsService().getCustomerSummary();
+      final data = await ReportsService().getCustomerSummary(
+        period: selectedPeriod,
+      );
 
       if (!mounted) return;
 
@@ -158,6 +161,69 @@ class _CustomerSummaryScreenState extends State<CustomerSummaryScreen> {
           ),
 
           Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+
+              children: [
+                FilterChip(
+                  label: Text(context.l10n.today),
+                  selected: selectedPeriod == 'today',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'today';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.thisWeek),
+                  selected: selectedPeriod == 'week',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'week';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.thisMonth),
+                  selected: selectedPeriod == 'month',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'month';
+                    });
+
+                    loadData();
+                  },
+                ),
+
+                FilterChip(
+                  label: Text(context.l10n.allTime),
+                  selected: selectedPeriod == 'all',
+
+                  onSelected: (_) {
+                    setState(() {
+                      selectedPeriod = 'all';
+                    });
+
+                    loadData();
+                  },
+                ),
+              ],
+            ),
+          ),
+
+          Padding(
             padding: const EdgeInsets.all(12),
 
             child: Center(
@@ -200,8 +266,69 @@ class _CustomerSummaryScreenState extends State<CustomerSummaryScreen> {
                                   : customer.name,
                             ),
 
-                            subtitle: Text(
-                              customer.phone.isEmpty ? '-' : customer.phone,
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+
+                              children: [
+                                Text(
+                                  customer.phone.isEmpty ? '-' : customer.phone,
+                                ),
+
+                                const SizedBox(height: 4),
+
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 4,
+
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 2,
+                                      ),
+
+                                      decoration: BoxDecoration(
+                                        color: Colors.orange.shade100,
+
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+
+                                      child: Text(
+                                        '${context.l10n.quickPurchases}: '
+                                        '${AppFormatters.number(context, customer.quickPurchasesCount)}',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          color: Colors.orange.shade800,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 2,
+                                      ),
+
+                                      decoration: BoxDecoration(
+                                        color: Colors.blue.shade100,
+
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+
+                                      child: Text(
+                                        '${context.l10n.detailedPurchases}: '
+                                        '${AppFormatters.number(context, customer.detailedPurchasesCount)}',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          color: Colors.blue.shade800,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
 
                             trailing: Text(

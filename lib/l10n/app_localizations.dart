@@ -3187,6 +3187,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Detailed'**
   String get detailedPurchaseFilter;
+
+  /// No description provided for @quickPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Purchases'**
+  String get quickPurchases;
+
+  /// No description provided for @detailedPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed Purchases'**
+  String get detailedPurchases;
+
+  /// No description provided for @ordersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get ordersCount;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get thisWeek;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
+  /// No description provided for @allTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All Time'**
+  String get allTime;
 }
 
 class _AppLocalizationsDelegate

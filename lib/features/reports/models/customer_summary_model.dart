@@ -1,5 +1,7 @@
 class CustomerSummaryModel {
   final int id;
+  final int quickPurchasesCount;
+  final int detailedPurchasesCount;
 
   final String name;
   final String phone;
@@ -10,6 +12,8 @@ class CustomerSummaryModel {
 
   CustomerSummaryModel({
     required this.id,
+    required this.quickPurchasesCount,
+    required this.detailedPurchasesCount,
     required this.name,
     required this.phone,
     required this.totalPurchases,
@@ -20,6 +24,8 @@ class CustomerSummaryModel {
   factory CustomerSummaryModel.fromJson(Map<String, dynamic> json) {
     return CustomerSummaryModel(
       id: json['id'] ?? 0,
+      quickPurchasesCount: json['quick_purchases_count'] ?? 0,
+      detailedPurchasesCount: json['detailed_purchases_count'] ?? 0,
 
       name: json['name'] ?? '',
       phone: json['phone'] ?? '',

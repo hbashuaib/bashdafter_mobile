@@ -1172,6 +1172,15 @@
 "purchaseFilter": "Purchases",
 "paymentFilter": "Payments",
 "quickPurchaseFilter": "Quick",
-"detailedPurchaseFilter": "Detailed"
+"detailedPurchaseFilter": "Detailed",
+
+"quickPurchases": "Quick Purchases",
+"detailedPurchases": "Detailed Purchases",
+"ordersCount": "Orders",
+
+"today": "Today",
+"thisWeek": "This Week",
+"thisMonth": "This Month",
+"allTime": "All Time"
 
 }

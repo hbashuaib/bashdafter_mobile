@@ -23,6 +23,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   DashboardModel? dashboardData;
   bool isLoading = true;
+  String selectedPeriod = 'all';
 
   @override
   void initState() {
@@ -36,7 +37,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     });
 
     try {
-      final data = await DashboardService().getDashboard();
+      final data = await DashboardService().getDashboard(
+        period: selectedPeriod,
+      );
 
       if (!mounted) return;
 
@@ -160,6 +163,73 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                   ),
 
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+
+                      children: [
+                        FilterChip(
+                          label: Text(context.l10n.today),
+
+                          selected: selectedPeriod == 'today',
+
+                          onSelected: (_) {
+                            setState(() {
+                              selectedPeriod = 'today';
+                            });
+
+                            loadDashboard();
+                          },
+                        ),
+
+                        FilterChip(
+                          label: Text(context.l10n.thisWeek),
+
+                          selected: selectedPeriod == 'week',
+
+                          onSelected: (_) {
+                            setState(() {
+                              selectedPeriod = 'week';
+                            });
+
+                            loadDashboard();
+                          },
+                        ),
+
+                        FilterChip(
+                          label: Text(context.l10n.thisMonth),
+
+                          selected: selectedPeriod == 'month',
+
+                          onSelected: (_) {
+                            setState(() {
+                              selectedPeriod = 'month';
+                            });
+
+                            loadDashboard();
+                          },
+                        ),
+
+                        FilterChip(
+                          label: Text(context.l10n.allTime),
+
+                          selected: selectedPeriod == 'all',
+
+                          onSelected: (_) {
+                            setState(() {
+                              selectedPeriod = 'all';
+                            });
+
+                            loadDashboard();
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(16),
@@ -252,6 +322,57 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           dashboardData!.totalPurchases.toDouble(),
                           context.read<ShopProvider>().currency,
                         ),
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+
+                  Card(
+                    color: AppColors.cardTint(context, Colors.amber.shade50),
+
+                    child: ListTile(
+                      leading: const Icon(Icons.flash_on, color: Colors.amber),
+
+                      title: Text(context.l10n.quickPurchases),
+
+                      subtitle: Text(
+                        '${AppFormatters.number(context, dashboardData!.quickPurchasesCount)} ${context.l10n.ordersCount}',
+                      ),
+
+                      trailing: Text(
+                        AppFormatters.currency(
+                          context,
+                          dashboardData!.quickPurchasesTotal.toDouble(),
+                          context.read<ShopProvider>().currency,
+                        ),
+
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+
+                  Card(
+                    color: AppColors.cardTint(context, Colors.blue.shade50),
+
+                    child: ListTile(
+                      leading: const Icon(
+                        Icons.receipt_long,
+                        color: Colors.blue,
+                      ),
+
+                      title: Text(context.l10n.detailedPurchases),
+
+                      subtitle: Text(
+                        '${AppFormatters.number(context, dashboardData!.detailedPurchasesCount)} ${context.l10n.ordersCount}',
+                      ),
+
+                      trailing: Text(
+                        AppFormatters.currency(
+                          context,
+                          dashboardData!.detailedPurchasesTotal.toDouble(),
+                          context.read<ShopProvider>().currency,
+                        ),
+
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
