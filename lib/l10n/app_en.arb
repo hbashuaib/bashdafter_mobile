@@ -606,9 +606,9 @@
 
 "no": "No",
 
-"expired": "EXPIRED",
+"expired": "Expired",
 
-"daysRemaining": "days remaining",
+"daysRemaining": "Days Remaining",
 
 "expiresIn": "Expires in",
 
@@ -1183,6 +1183,44 @@
 "thisMonth": "This Month",
 "allTime": "All Time",
 
-"receiptNumber": "Receipt Number"
+"receiptNumber": "Receipt Number",
+
+"createFreeAccount": "Create Free Account",
+"ownerName": "Owner Name",
+"alreadyHaveAccount": "Already have an account?",
+"signIn": "Sign In",
+"accountCreatedSuccessfully": "Account created successfully",
+"emailRequired": "Email is required",
+"ownerNameRequired": "Owner name is required",
+"createShop": "Create Free Shop",
+"registrationFailed": "Registration failed",
+
+"subscription": "Subscription",
+"subscriptionPlan": "Subscription Plan",
+"subscriptionStatus": "Subscription Status",
+"startDate": "Start Date",
+"endDate": "End Date",
+"freePlan": "Free",
+"noExpiration": "No Expiration",
+"failedToLoadSubscription": "Failed to load subscription",
+"subscriptionExpired": "Subscription Expired",
+"subscriptionExpiredMessage": "Your subscription is currently inactive. Please contact BashSoft Digital.",
+"contactSupport": "Contact Support",
+
+"subscriptionExpiresSoon": "Your subscription expires soon",
+"freeTrial": "Free Trial",
+"unlimited": "Unlimited",
+"adminPlan": "Admin",
+"day": "Day",
+
+"availablePlans": "Available Plans",
+"monthlyPlan": "Monthly",
+"quarterlyPlan": "Quarterly",
+"halfYearPlan": "Half Year",
+"yearlyPlan": "Yearly",
+"trialPeriod": "14 Day Free Trial",
+
+"subscriptionExpiredLoginMessage": "Your trial or subscription has expired. Please contact BashSoft Digital."
+
 
 }

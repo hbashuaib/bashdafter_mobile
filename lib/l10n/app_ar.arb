@@ -1204,6 +1204,43 @@
 "thisMonth": "هذا الشهر",
 "allTime": "كل الفترات",
 
-"receiptNumber": "رقم الإيصال"
+"receiptNumber": "رقم الإيصال",
+
+"createFreeAccount": "إنشاء حساب مجاني",
+"ownerName": "اسم المالك",
+"alreadyHaveAccount": "لديك حساب بالفعل؟",
+"signIn": "تسجيل الدخول",
+"accountCreatedSuccessfully": "تم إنشاء الحساب بنجاح",
+"emailRequired": "البريد الإلكتروني مطلوب",
+"ownerNameRequired": "اسم المالك مطلوب",
+"createShop": "إنشاء متجر مجاني",
+"registrationFailed": "فشل إنشاء الحساب",
+
+"subscription": "الاشتراك",
+"subscriptionPlan": "خطة الاشتراك",
+"subscriptionStatus": "حالة الاشتراك",
+"startDate": "تاريخ البداية",
+"endDate": "تاريخ الانتهاء",
+"freePlan": "مجاني",
+"noExpiration": "بدون انتهاء",
+"failedToLoadSubscription": "فشل تحميل الاشتراك",
+"subscriptionExpired": "انتهى الاشتراك",
+"subscriptionExpiredMessage": "اشتراكك غير نشط حالياً. يرجى التواصل مع باش سوفت.",
+"contactSupport": "التواصل مع الدعم",
+
+"subscriptionExpiresSoon": "اشتراكك سينتهي قريباً",
+"freeTrial": "فترة تجريبية مجانية",
+"unlimited": "غير محدود",
+"adminPlan": "مدير النظام",
+"day": "يوم",
+
+"availablePlans": "الخطط المتاحة",
+"monthlyPlan": "شهري",
+"quarterlyPlan": "ربع سنوي",
+"halfYearPlan": "نصف سنوي",
+"yearlyPlan": "سنوي",
+"trialPeriod": "فترة تجريبية مجانية لمدة 14 يوماً",
+
+"subscriptionExpiredLoginMessage": "انتهت الفترة التجريبية أو الاشتراك. يرجى التواصل مع باش سوفت."
 
 }

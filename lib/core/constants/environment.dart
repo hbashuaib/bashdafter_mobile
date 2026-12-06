@@ -1,3 +1,3 @@
 class Environment {
-  static const bool isProduction = false;
+  static const bool isProduction = true;
 }

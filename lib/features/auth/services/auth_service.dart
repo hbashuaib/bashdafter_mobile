@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../models/user_profile.dart';
+import '../models/register_request.dart';
 import '../../../core/api/api_client.dart';
 
 class AuthService {
@@ -19,6 +20,18 @@ class AuthService {
       rethrow;
     } catch (_) {
       throw Exception('Unexpected login error');
+    }
+  }
+
+  Future<Response> register(RegisterRequest request) async {
+    try {
+      final dio = await ApiClient.instance;
+
+      return await dio.post('/auth/register/', data: request.toJson());
+    } on DioException {
+      rethrow;
+    } catch (_) {
+      throw Exception('Unexpected registration error');
     }
   }
 

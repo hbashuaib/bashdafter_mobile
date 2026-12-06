@@ -1763,13 +1763,13 @@ abstract class AppLocalizations {
   /// No description provided for @expired.
   ///
   /// In en, this message translates to:
-  /// **'EXPIRED'**
+  /// **'Expired'**
   String get expired;
 
   /// No description provided for @daysRemaining.
   ///
   /// In en, this message translates to:
-  /// **'days remaining'**
+  /// **'Days Remaining'**
   String get daysRemaining;
 
   /// No description provided for @expiresIn.
@@ -3235,6 +3235,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt Number'**
   String get receiptNumber;
+
+  /// No description provided for @createFreeAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Free Account'**
+  String get createFreeAccount;
+
+  /// No description provided for @ownerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Name'**
+  String get ownerName;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @accountCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created successfully'**
+  String get accountCreatedSuccessfully;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get emailRequired;
+
+  /// No description provided for @ownerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name is required'**
+  String get ownerNameRequired;
+
+  /// No description provided for @createShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Free Shop'**
+  String get createShop;
+
+  /// No description provided for @registrationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration failed'**
+  String get registrationFailed;
+
+  /// No description provided for @subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscription;
+
+  /// No description provided for @subscriptionPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Plan'**
+  String get subscriptionPlan;
+
+  /// No description provided for @subscriptionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Status'**
+  String get subscriptionStatus;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get endDate;
+
+  /// No description provided for @freePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get freePlan;
+
+  /// No description provided for @noExpiration.
+  ///
+  /// In en, this message translates to:
+  /// **'No Expiration'**
+  String get noExpiration;
+
+  /// No description provided for @failedToLoadSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load subscription'**
+  String get failedToLoadSubscription;
+
+  /// No description provided for @subscriptionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Expired'**
+  String get subscriptionExpired;
+
+  /// No description provided for @subscriptionExpiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription is currently inactive. Please contact BashSoft Digital.'**
+  String get subscriptionExpiredMessage;
+
+  /// No description provided for @contactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get contactSupport;
+
+  /// No description provided for @subscriptionExpiresSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription expires soon'**
+  String get subscriptionExpiresSoon;
+
+  /// No description provided for @freeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Trial'**
+  String get freeTrial;
+
+  /// No description provided for @unlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get unlimited;
+
+  /// No description provided for @adminPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminPlan;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  /// No description provided for @availablePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Plans'**
+  String get availablePlans;
+
+  /// No description provided for @monthlyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthlyPlan;
+
+  /// No description provided for @quarterlyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get quarterlyPlan;
+
+  /// No description provided for @halfYearPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Half Year'**
+  String get halfYearPlan;
+
+  /// No description provided for @yearlyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearlyPlan;
+
+  /// No description provided for @trialPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Day Free Trial'**
+  String get trialPeriod;
+
+  /// No description provided for @subscriptionExpiredLoginMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial or subscription has expired. Please contact BashSoft Digital.'**
+  String get subscriptionExpiredLoginMessage;
 }
 
 class _AppLocalizationsDelegate

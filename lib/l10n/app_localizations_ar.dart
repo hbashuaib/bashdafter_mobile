@@ -1626,4 +1626,102 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptNumber => 'رقم الإيصال';
+
+  @override
+  String get createFreeAccount => 'إنشاء حساب مجاني';
+
+  @override
+  String get ownerName => 'اسم المالك';
+
+  @override
+  String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get accountCreatedSuccessfully => 'تم إنشاء الحساب بنجاح';
+
+  @override
+  String get emailRequired => 'البريد الإلكتروني مطلوب';
+
+  @override
+  String get ownerNameRequired => 'اسم المالك مطلوب';
+
+  @override
+  String get createShop => 'إنشاء متجر مجاني';
+
+  @override
+  String get registrationFailed => 'فشل إنشاء الحساب';
+
+  @override
+  String get subscription => 'الاشتراك';
+
+  @override
+  String get subscriptionPlan => 'خطة الاشتراك';
+
+  @override
+  String get subscriptionStatus => 'حالة الاشتراك';
+
+  @override
+  String get startDate => 'تاريخ البداية';
+
+  @override
+  String get endDate => 'تاريخ الانتهاء';
+
+  @override
+  String get freePlan => 'مجاني';
+
+  @override
+  String get noExpiration => 'بدون انتهاء';
+
+  @override
+  String get failedToLoadSubscription => 'فشل تحميل الاشتراك';
+
+  @override
+  String get subscriptionExpired => 'انتهى الاشتراك';
+
+  @override
+  String get subscriptionExpiredMessage =>
+      'اشتراكك غير نشط حالياً. يرجى التواصل مع باش سوفت.';
+
+  @override
+  String get contactSupport => 'التواصل مع الدعم';
+
+  @override
+  String get subscriptionExpiresSoon => 'اشتراكك سينتهي قريباً';
+
+  @override
+  String get freeTrial => 'فترة تجريبية مجانية';
+
+  @override
+  String get unlimited => 'غير محدود';
+
+  @override
+  String get adminPlan => 'مدير النظام';
+
+  @override
+  String get day => 'يوم';
+
+  @override
+  String get availablePlans => 'الخطط المتاحة';
+
+  @override
+  String get monthlyPlan => 'شهري';
+
+  @override
+  String get quarterlyPlan => 'ربع سنوي';
+
+  @override
+  String get halfYearPlan => 'نصف سنوي';
+
+  @override
+  String get yearlyPlan => 'سنوي';
+
+  @override
+  String get trialPeriod => 'فترة تجريبية مجانية لمدة 14 يوماً';
+
+  @override
+  String get subscriptionExpiredLoginMessage =>
+      'انتهت الفترة التجريبية أو الاشتراك. يرجى التواصل مع باش سوفت.';
 }

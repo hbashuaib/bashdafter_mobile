@@ -262,6 +262,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           Card(
             child: ListTile(
+              leading: const Icon(Icons.workspace_premium, color: Colors.amber),
+
+              title: Text(context.l10n.subscription),
+
+              subtitle: Text(
+                '${profile!.subscriptionPlan} • '
+                '${profile!.subscriptionActive ? context.l10n.active : context.l10n.inactive}',
+              ),
+            ),
+          ),
+
+          Card(
+            child: ListTile(
               leading: const Icon(Icons.alternate_email, color: Colors.cyan),
               title: Text(context.l10n.username),
               subtitle: Text(profile!.username),

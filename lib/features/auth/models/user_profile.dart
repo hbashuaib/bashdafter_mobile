@@ -12,8 +12,10 @@ class UserProfile {
   final String phoneNumber;
 
   final String profileImage;
+  final String subscriptionPlan;
 
   final bool isStaff;
+  final bool subscriptionActive;
 
   UserProfile({
     required this.id,
@@ -25,6 +27,8 @@ class UserProfile {
     required this.phoneNumber,
     required this.profileImage,
     required this.isStaff,
+    required this.subscriptionPlan,
+    required this.subscriptionActive,
   });
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
@@ -44,6 +48,9 @@ class UserProfile {
       profileImage: json['profile_image'] ?? '',
 
       isStaff: json['is_staff'] ?? false,
+
+      subscriptionPlan: json['subscription_plan'] ?? '',
+      subscriptionActive: json['subscription_active'] ?? false,
     );
   }
 
@@ -64,6 +71,9 @@ class UserProfile {
       'profile_image': profileImage,
 
       'is_staff': isStaff,
+
+      'subscription_plan': subscriptionPlan,
+      'subscription_active': subscriptionActive,
     };
   }
 

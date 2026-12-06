@@ -1,4 +1,8 @@
+import 'package:dio/dio.dart';
+
 import 'package:flutter/material.dart';
+
+import 'register_screen.dart';
 
 import '../services/auth_service.dart';
 import '../../../core/storage/token_storage.dart';
@@ -60,7 +64,19 @@ class _LoginScreenState extends State<LoginScreen> {
         context,
         MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
       );
-    } catch (e) {
+    } on DioException catch (e) {
+      final detail = e.response?.data['detail']?.toString();
+
+      if (detail == 'Subscription expired.') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.subscriptionExpiredLoginMessage)),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.invalidUsernameOrPassword)),
+        );
+      }
+    } catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.invalidUsernameOrPassword)),
       );
@@ -171,6 +187,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       )
                     : Text(context.l10n.login),
+              ),
+
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                  );
+                },
+
+                child: Text(context.l10n.createFreeAccount),
               ),
             ],
           ),

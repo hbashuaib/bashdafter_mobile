@@ -858,10 +858,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no => 'No';
 
   @override
-  String get expired => 'EXPIRED';
+  String get expired => 'Expired';
 
   @override
-  String get daysRemaining => 'days remaining';
+  String get daysRemaining => 'Days Remaining';
 
   @override
   String get expiresIn => 'Expires in';
@@ -1635,4 +1635,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiptNumber => 'Receipt Number';
+
+  @override
+  String get createFreeAccount => 'Create Free Account';
+
+  @override
+  String get ownerName => 'Owner Name';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get accountCreatedSuccessfully => 'Account created successfully';
+
+  @override
+  String get emailRequired => 'Email is required';
+
+  @override
+  String get ownerNameRequired => 'Owner name is required';
+
+  @override
+  String get createShop => 'Create Free Shop';
+
+  @override
+  String get registrationFailed => 'Registration failed';
+
+  @override
+  String get subscription => 'Subscription';
+
+  @override
+  String get subscriptionPlan => 'Subscription Plan';
+
+  @override
+  String get subscriptionStatus => 'Subscription Status';
+
+  @override
+  String get startDate => 'Start Date';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get freePlan => 'Free';
+
+  @override
+  String get noExpiration => 'No Expiration';
+
+  @override
+  String get failedToLoadSubscription => 'Failed to load subscription';
+
+  @override
+  String get subscriptionExpired => 'Subscription Expired';
+
+  @override
+  String get subscriptionExpiredMessage =>
+      'Your subscription is currently inactive. Please contact BashSoft Digital.';
+
+  @override
+  String get contactSupport => 'Contact Support';
+
+  @override
+  String get subscriptionExpiresSoon => 'Your subscription expires soon';
+
+  @override
+  String get freeTrial => 'Free Trial';
+
+  @override
+  String get unlimited => 'Unlimited';
+
+  @override
+  String get adminPlan => 'Admin';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get availablePlans => 'Available Plans';
+
+  @override
+  String get monthlyPlan => 'Monthly';
+
+  @override
+  String get quarterlyPlan => 'Quarterly';
+
+  @override
+  String get halfYearPlan => 'Half Year';
+
+  @override
+  String get yearlyPlan => 'Yearly';
+
+  @override
+  String get trialPeriod => '14 Day Free Trial';
+
+  @override
+  String get subscriptionExpiredLoginMessage =>
+      'Your trial or subscription has expired. Please contact BashSoft Digital.';
 }

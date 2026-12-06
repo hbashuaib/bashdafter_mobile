@@ -10,6 +10,7 @@ import '../../products/screens/categories_screen.dart';
 import '../../products/screens/units_screen.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/localization/localization_extension.dart';
+import '../../subscriptions/screens/subscription_screen.dart';
 
 import 'about_screen.dart';
 import 'profile_screen.dart';
@@ -151,6 +152,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const ShopProfileScreen()),
+                );
+              },
+            ),
+          ),
+
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.workspace_premium, color: Colors.amber),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              title: Text(context.l10n.subscription),
+              subtitle: Text(context.l10n.subscriptionPlan),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const SubscriptionScreen()),
                 );
               },
             ),
