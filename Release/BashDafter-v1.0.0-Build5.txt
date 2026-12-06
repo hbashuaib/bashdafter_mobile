@@ -1,0 +1,74 @@
+BashDafter v1.0.0 Build 5
+Release Date: December 2026
+
+New Features
+-------------
+✅ Self-Service Registration
+- Users can create their own shop account without administrator assistance.
+
+✅ Automatic Login After Registration
+- New shop owners are signed in automatically after creating an account.
+
+✅ Subscription Management
+- Added Subscription Center.
+- Users can view their current subscription plan.
+- Users can view subscription status and expiration date.
+
+✅ 14-Day Free Trial
+- Every newly registered shop receives a 14-day free trial automatically.
+
+✅ Trial Expiration Tracking
+- Days remaining are displayed inside the application.
+- Expiration date is displayed clearly.
+
+✅ Subscription Expiration Alerts
+- Warning notifications appear when the subscription is close to expiring.
+
+✅ Subscription Plans Screen
+- Added Available Plans screen:
+  • FREE Trial (14 Days)
+  • Monthly Plan ($3)
+  • Quarterly Plan ($8)
+  • Half-Year Plan ($15)
+  • Yearly Plan ($25)
+
+✅ Admin Subscription Management
+- Activate subscriptions.
+- Deactivate subscriptions.
+- Extend subscriptions by 7 days.
+- Extend subscriptions by 30 days.
+
+✅ Subscription Security Enforcement
+- Expired subscriptions can no longer log in.
+- Administrator subscriptions remain active without expiration.
+
+✅ Improved User Experience
+- Added Next/Done keyboard navigation during registration.
+- Improved login error handling.
+- Added friendly subscription expiration messages.
+
+Enhancements
+-------------
+✅ Improved profile information display.
+✅ Added subscription status to profile screen.
+✅ Improved localization support (English / Arabic).
+✅ General UI and navigation improvements.
+
+Bug Fixes
+----------
+✅ Fixed registration workflow issues.
+✅ Fixed subscription synchronization for older shops.
+✅ Improved auto-login stability.
+✅ Improved profile loading and storage.
+
+System Requirements
+-------------------
+Android 8.0 or later
+
+Developed By
+------------
+BashSoft Digital
+https://bashsoftdigital.com
+
+Copyright © 2026 BashSoft Digital
+All Rights Reserved.
