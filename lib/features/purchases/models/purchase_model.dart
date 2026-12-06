@@ -7,6 +7,7 @@ class PurchaseModel {
 
   final String customerName;
   final String shopName;
+  final String receiptNumber;
 
   final String purchaseType;
   final String purchaseDate;
@@ -23,6 +24,7 @@ class PurchaseModel {
     required this.customer,
     required this.customerName,
     required this.shopName,
+    required this.receiptNumber,
     required this.purchaseType,
     required this.purchaseDate,
     required this.totalAmount,
@@ -40,6 +42,7 @@ class PurchaseModel {
 
       customerName: json['customer_name'] ?? '',
       shopName: json['shop_name'] ?? '',
+      receiptNumber: json['receipt_number'] ?? '',
 
       purchaseType: json['purchase_type'] ?? 'DETAILED',
       purchaseDate: json['purchase_date'] ?? '',

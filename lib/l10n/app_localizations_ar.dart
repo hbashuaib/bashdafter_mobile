@@ -1623,4 +1623,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get allTime => 'كل الفترات';
+
+  @override
+  String get receiptNumber => 'رقم الإيصال';
 }

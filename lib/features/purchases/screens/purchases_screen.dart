@@ -78,7 +78,8 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
       final matchesSearch =
           purchase.notes.toLowerCase().contains(query) ||
           purchase.purchaseDate.toLowerCase().contains(query) ||
-          purchase.totalAmount.toLowerCase().contains(query);
+          purchase.totalAmount.toLowerCase().contains(query) ||
+          purchase.receiptNumber.toLowerCase().contains(query);
 
       final matchesType =
           selectedPurchaseFilter == 'ALL' ||
@@ -316,6 +317,16 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
                               children: [
                                 Text(purchase.purchaseDate),
 
+                                const SizedBox(height: 2),
+
+                                Text(
+                                  purchase.receiptNumber,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                  ),
+                                ),
+
                                 const SizedBox(height: 4),
 
                                 Container(
@@ -323,16 +334,20 @@ class _PurchasesScreenState extends State<PurchasesScreen> {
                                     horizontal: 8,
                                     vertical: 2,
                                   ),
+
                                   decoration: BoxDecoration(
                                     color: purchase.purchaseType == 'QUICK'
                                         ? Colors.orange.shade100
                                         : Colors.blue.shade100,
+
                                     borderRadius: BorderRadius.circular(20),
                                   ),
+
                                   child: Text(
                                     purchase.purchaseType == 'QUICK'
                                         ? context.l10n.quickPurchase
                                         : context.l10n.detailedPurchase,
+
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold,

@@ -29,6 +29,15 @@ class WhatsAppReceiptBuilder {
       );
     }
 
+    if (purchase.receiptNumber.isNotEmpty) {
+      buffer.writeln(
+        '🧾 ${context.l10n.receiptNumber}: '
+        '${purchase.receiptNumber}',
+      );
+
+      buffer.writeln('');
+    }
+
     buffer.writeln(
       '${context.l10n.purchaseTypeLabel}: '
       '${purchase.purchaseType.toUpperCase() == 'QUICK' ? context.l10n.quickPurchase : context.l10n.detailedPurchase}',

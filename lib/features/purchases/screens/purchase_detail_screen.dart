@@ -55,6 +55,18 @@ class PurchaseDetailScreen extends StatelessWidget {
 
           Card(
             child: ListTile(
+              leading: const Icon(Icons.receipt_long),
+              title: Text(context.l10n.receiptNumber),
+
+              subtitle: Text(
+                purchase.receiptNumber,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+
+          Card(
+            child: ListTile(
               title: Text(context.l10n.purchaseTypeLabel),
 
               subtitle: Container(

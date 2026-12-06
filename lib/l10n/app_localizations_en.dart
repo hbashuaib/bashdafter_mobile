@@ -1632,4 +1632,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allTime => 'All Time';
+
+  @override
+  String get receiptNumber => 'Receipt Number';
 }
