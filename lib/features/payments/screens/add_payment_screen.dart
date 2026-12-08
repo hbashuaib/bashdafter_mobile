@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -7,6 +8,8 @@ import '../../../core/localization/localization_extension.dart';
 import '../../../core/localization/app_formatters.dart';
 import '../../../core/providers/shop_provider.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
+import '../../../core/utils/api_error_helper.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 class AddPaymentScreen extends StatefulWidget {
   final int customerId;
@@ -59,7 +62,22 @@ class _AddPaymentScreenState extends State<AddPaymentScreen> {
       );
 
       Navigator.pop(context, true);
+    } on DioException catch (e) {
+      String errorMessage = context.l10n.failedToSavePayment;
+
+      final errorCode = ApiErrorHelper.extractErrorCode(e.response?.data);
+
+      if (errorCode != null) {
+        errorMessage = ApiErrorTranslator.translate(context, errorCode);
+      }
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorMessage)));
     } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.failedToSavePayment)));

@@ -1733,4 +1733,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get subscriptionExpiredLoginMessage =>
       'Your trial or subscription has expired. Please contact BashSoft Digital.';
+
+  @override
+  String get usernameExists => 'Username already exists.';
+
+  @override
+  String get emailExists => 'Email already exists.';
+
+  @override
+  String get shopNameTooShort => 'Shop name is too short.';
+
+  @override
+  String get ownerNameTooShort => 'Owner name is too short.';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 6 characters.';
+
+  @override
+  String get oldPasswordIncorrect => 'Current password is incorrect.';
+
+  @override
+  String get passwordSameAsCurrent =>
+      'New password must be different from current password.';
+
+  @override
+  String get customerNameTooShort => 'Customer name is too short.';
+
+  @override
+  String get productNameTooShort => 'Product name is too short.';
+
+  @override
+  String get purchaseDeleteNotAllowed => 'Deleting purchases is not allowed.';
+
+  @override
+  String get purchaseItemDeleteNotAllowed =>
+      'Deleting purchase items is not allowed.';
+
+  @override
+  String get invalidQuantity => 'Enter a valid quantity.';
+
+  @override
+  String get invalidUnitPrice => 'Enter a valid unit price.';
+
+  @override
+  String get customerNotInShop => 'Customer does not belong to your shop.';
+
+  @override
+  String get paymentDeleteNotAllowed => 'Deleting payments is not allowed.';
+
+  @override
+  String get invalidPaymentAmount => 'Amount must be greater than zero.';
 }

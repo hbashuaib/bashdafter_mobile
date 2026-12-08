@@ -4,6 +4,8 @@ import 'package:dio/dio.dart';
 import '../services/change_password_service.dart';
 import '../../../core/localization/localization_extension.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
+import '../../../core/utils/api_error_helper.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -84,9 +86,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     } on DioException catch (e) {
       String errorMessage = context.l10n.failedToChangePassword;
 
-      if (e.response?.data is Map<String, dynamic>) {
-        final data = e.response!.data as Map<String, dynamic>;
-        errorMessage = data['detail']?.toString() ?? errorMessage;
+      final errorCode = ApiErrorHelper.extractErrorCode(e.response?.data);
+
+      if (errorCode != null) {
+        errorMessage = ApiErrorTranslator.translate(context, errorCode);
       }
 
       if (!mounted) return;

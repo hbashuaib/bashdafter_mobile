@@ -1,8 +1,11 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../services/create_customer_service.dart';
 import '../../../core/localization/localization_extension.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
+import '../../../core/utils/api_error_helper.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 class AddCustomerScreen extends StatefulWidget {
   const AddCustomerScreen({super.key});
@@ -63,7 +66,22 @@ class _AddCustomerScreenState extends State<AddCustomerScreen> {
       );
 
       Navigator.pop(context, true);
+    } on DioException catch (e) {
+      String errorMessage = context.l10n.failedToSaveCustomer;
+
+      final errorCode = ApiErrorHelper.extractErrorCode(e.response?.data);
+
+      if (errorCode != null) {
+        errorMessage = ApiErrorTranslator.translate(context, errorCode);
+      }
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorMessage)));
     } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.failedToSaveCustomer)),
       );

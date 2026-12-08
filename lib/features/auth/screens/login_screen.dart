@@ -9,6 +9,8 @@ import '../../../core/storage/token_storage.dart';
 import '../../../core/navigation/main_navigation_screen.dart';
 import '../../../core/localization/localization_extension.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
+import '../../../core/utils/api_error_helper.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -65,11 +67,13 @@ class _LoginScreenState extends State<LoginScreen> {
         MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
       );
     } on DioException catch (e) {
-      final detail = e.response?.data['detail']?.toString();
+      final errorCode = ApiErrorHelper.extractErrorCode(e.response?.data);
 
-      if (detail == 'Subscription expired.') {
+      if (errorCode != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.subscriptionExpiredLoginMessage)),
+          SnackBar(
+            content: Text(ApiErrorTranslator.translate(context, errorCode)),
+          ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(

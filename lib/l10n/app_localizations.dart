@@ -3427,6 +3427,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your trial or subscription has expired. Please contact BashSoft Digital.'**
   String get subscriptionExpiredLoginMessage;
+
+  /// No description provided for @usernameExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Username already exists.'**
+  String get usernameExists;
+
+  /// No description provided for @emailExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Email already exists.'**
+  String get emailExists;
+
+  /// No description provided for @shopNameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name is too short.'**
+  String get shopNameTooShort;
+
+  /// No description provided for @ownerNameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name is too short.'**
+  String get ownerNameTooShort;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @oldPasswordIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is incorrect.'**
+  String get oldPasswordIncorrect;
+
+  /// No description provided for @passwordSameAsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'New password must be different from current password.'**
+  String get passwordSameAsCurrent;
+
+  /// No description provided for @customerNameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name is too short.'**
+  String get customerNameTooShort;
+
+  /// No description provided for @productNameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name is too short.'**
+  String get productNameTooShort;
+
+  /// No description provided for @purchaseDeleteNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting purchases is not allowed.'**
+  String get purchaseDeleteNotAllowed;
+
+  /// No description provided for @purchaseItemDeleteNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting purchase items is not allowed.'**
+  String get purchaseItemDeleteNotAllowed;
+
+  /// No description provided for @invalidQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity.'**
+  String get invalidQuantity;
+
+  /// No description provided for @invalidUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid unit price.'**
+  String get invalidUnitPrice;
+
+  /// No description provided for @customerNotInShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer does not belong to your shop.'**
+  String get customerNotInShop;
+
+  /// No description provided for @paymentDeleteNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting payments is not allowed.'**
+  String get paymentDeleteNotAllowed;
+
+  /// No description provided for @invalidPaymentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount must be greater than zero.'**
+  String get invalidPaymentAmount;
 }
 
 class _AppLocalizationsDelegate

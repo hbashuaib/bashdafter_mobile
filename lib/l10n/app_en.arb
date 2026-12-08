@@ -1220,7 +1220,24 @@
 "yearlyPlan": "Yearly",
 "trialPeriod": "14 Day Free Trial",
 
-"subscriptionExpiredLoginMessage": "Your trial or subscription has expired. Please contact BashSoft Digital."
+"subscriptionExpiredLoginMessage": "Your trial or subscription has expired. Please contact BashSoft Digital.",
+
+"usernameExists": "Username already exists.",
+"emailExists": "Email already exists.",
+"shopNameTooShort": "Shop name is too short.",
+"ownerNameTooShort": "Owner name is too short.",
+"passwordTooShort": "Password must be at least 6 characters.",
+"oldPasswordIncorrect": "Current password is incorrect.",
+"passwordSameAsCurrent": "New password must be different from current password.",
+"customerNameTooShort": "Customer name is too short.",
+"productNameTooShort": "Product name is too short.",
+"purchaseDeleteNotAllowed": "Deleting purchases is not allowed.",
+"purchaseItemDeleteNotAllowed": "Deleting purchase items is not allowed.",
+"invalidQuantity": "Enter a valid quantity.",
+"invalidUnitPrice": "Enter a valid unit price.",
+"customerNotInShop": "Customer does not belong to your shop.",
+"paymentDeleteNotAllowed": "Deleting payments is not allowed.",
+"invalidPaymentAmount": "Amount must be greater than zero."
 
 
 }

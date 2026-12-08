@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../services/category_service.dart';
@@ -9,6 +10,8 @@ import '../../../core/localization/localization_extension.dart';
 import '../../../core/localization/app_formatters.dart';
 import '../../../core/localization/app_localized_name.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
+import '../../../core/utils/api_error_helper.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 import 'barcode_scanner_screen.dart';
 
@@ -179,7 +182,22 @@ class _AddProductScreenState extends State<AddProductScreen> {
       );
 
       Navigator.pop(context, true);
+    } on DioException catch (e) {
+      String errorMessage = context.l10n.failedToSaveProduct;
+
+      final errorCode = ApiErrorHelper.extractErrorCode(e.response?.data);
+
+      if (errorCode != null) {
+        errorMessage = ApiErrorTranslator.translate(context, errorCode);
+      }
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorMessage)));
     } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(context.l10n.failedToSaveProduct)));

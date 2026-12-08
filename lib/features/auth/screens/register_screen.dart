@@ -8,6 +8,7 @@ import '../../../core/localization/localization_extension.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
 import '../../../core/storage/token_storage.dart';
 import '../../../core/navigation/main_navigation_screen.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -109,8 +110,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
         (_) => false,
       );
     } on DioException catch (e) {
-      String message =
-          e.response?.data.toString() ?? context.l10n.registrationFailed;
+      String message = context.l10n.registrationFailed;
+
+      final data = e.response?.data;
+
+      if (data is Map<String, dynamic>) {
+        String? errorCode;
+
+        for (final value in data.values) {
+          if (value is List && value.isNotEmpty) {
+            errorCode = value.first.toString();
+
+            break;
+          }
+        }
+
+        if (errorCode != null) {
+          message = ApiErrorTranslator.translate(context, errorCode);
+        }
+      }
+
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));

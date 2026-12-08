@@ -1241,6 +1241,24 @@
 "yearlyPlan": "سنوي",
 "trialPeriod": "فترة تجريبية مجانية لمدة 14 يوماً",
 
-"subscriptionExpiredLoginMessage": "انتهت الفترة التجريبية أو الاشتراك. يرجى التواصل مع باش سوفت."
+"subscriptionExpiredLoginMessage": "انتهت الفترة التجريبية أو الاشتراك. يرجى التواصل مع باش سوفت.",
+
+"usernameExists": "اسم المستخدم مستخدم مسبقاً.",
+"emailExists": "البريد الإلكتروني مستخدم مسبقاً.",
+"shopNameTooShort": "اسم المحل قصير جداً.",
+"ownerNameTooShort": "اسم المالك قصير جداً.",
+"passwordTooShort": "يجب أن تكون كلمة المرور 6 أحرف على الأقل.",
+"oldPasswordIncorrect": "كلمة المرور الحالية غير صحيحة.",
+"passwordSameAsCurrent": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية.",
+"customerNameTooShort": "اسم العميل قصير جداً.",
+"productNameTooShort": "اسم المنتج قصير جداً.",
+"purchaseDeleteNotAllowed": "لا يسمح بحذف المشتريات.",
+"purchaseItemDeleteNotAllowed": "لا يسمح بحذف عناصر المشتريات.",
+"invalidQuantity": "أدخل كمية صحيحة.",
+"invalidUnitPrice": "أدخل سعر وحدة صحيح.",
+"customerNotInShop": "العميل لا ينتمي إلى هذا المحل.",
+"paymentDeleteNotAllowed": "لا يمكن حذف المدفوعات.",
+"invalidPaymentAmount": "يجب أن يكون المبلغ أكبر من صفر."
+
 
 }

@@ -1,9 +1,12 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../services/update_customer_service.dart';
 import '../models/customer_model.dart';
 import '../../../core/localization/localization_extension.dart';
 import '../../../core/widgets/app_form_field_helper.dart';
+import '../../../core/utils/api_error_helper.dart';
+import '../../../core/utils/api_error_translator.dart';
 
 class EditCustomerScreen extends StatefulWidget {
   final CustomerModel customer;
@@ -78,7 +81,22 @@ class _EditCustomerScreenState extends State<EditCustomerScreen> {
       );
 
       Navigator.pop(context, true);
+    } on DioException catch (e) {
+      String errorMessage = context.l10n.failedToUpdateCustomer;
+
+      final errorCode = ApiErrorHelper.extractErrorCode(e.response?.data);
+
+      if (errorCode != null) {
+        errorMessage = ApiErrorTranslator.translate(context, errorCode);
+      }
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(errorMessage)));
     } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.failedToUpdateCustomer)),
       );

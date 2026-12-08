@@ -1724,4 +1724,53 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get subscriptionExpiredLoginMessage =>
       'انتهت الفترة التجريبية أو الاشتراك. يرجى التواصل مع باش سوفت.';
+
+  @override
+  String get usernameExists => 'اسم المستخدم مستخدم مسبقاً.';
+
+  @override
+  String get emailExists => 'البريد الإلكتروني مستخدم مسبقاً.';
+
+  @override
+  String get shopNameTooShort => 'اسم المحل قصير جداً.';
+
+  @override
+  String get ownerNameTooShort => 'اسم المالك قصير جداً.';
+
+  @override
+  String get passwordTooShort => 'يجب أن تكون كلمة المرور 6 أحرف على الأقل.';
+
+  @override
+  String get oldPasswordIncorrect => 'كلمة المرور الحالية غير صحيحة.';
+
+  @override
+  String get passwordSameAsCurrent =>
+      'يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية.';
+
+  @override
+  String get customerNameTooShort => 'اسم العميل قصير جداً.';
+
+  @override
+  String get productNameTooShort => 'اسم المنتج قصير جداً.';
+
+  @override
+  String get purchaseDeleteNotAllowed => 'لا يسمح بحذف المشتريات.';
+
+  @override
+  String get purchaseItemDeleteNotAllowed => 'لا يسمح بحذف عناصر المشتريات.';
+
+  @override
+  String get invalidQuantity => 'أدخل كمية صحيحة.';
+
+  @override
+  String get invalidUnitPrice => 'أدخل سعر وحدة صحيح.';
+
+  @override
+  String get customerNotInShop => 'العميل لا ينتمي إلى هذا المحل.';
+
+  @override
+  String get paymentDeleteNotAllowed => 'لا يمكن حذف المدفوعات.';
+
+  @override
+  String get invalidPaymentAmount => 'يجب أن يكون المبلغ أكبر من صفر.';
 }
